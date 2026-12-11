@@ -43,7 +43,7 @@ A pack changes drawings and colours only, never positions: where a sprite sits i
 - Commit in the Administratum checkout (art and gallery, on the world's branch) and here (generator, sheets,
   `theme.json`). Here, end the message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Pushing here **is** the delivery: installed apps see the change at their next start (a toast offers *Update*), or
-  through Settings > Hall > Added themes > *Update* / *Update all*. Push only when the owner has seen the drawing.
+  through Settings > Themes > Added themes > *Update* / *Update all*. Push only when the owner has seen the drawing.
 
 ## In progress
 

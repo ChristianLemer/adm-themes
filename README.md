@@ -13,13 +13,13 @@ Claude Code sessions. A pack is data only: colours, wording and sprite sheets. I
 
 ## Install
 
-In Administratum: **Settings > Hall > Added themes**, type
+In Administratum: **Settings > Themes > Added themes**, type
 
 ```
 ChristianLemer/adm-themes
 ```
 
-then *Install*, and restart the app. The world then appears in the *Theme* picker.
+then *Install*, and restart the app. The world then appears in Settings > Appearance, in the *World* list (Terra in the *Look* list).
 
 To make your own pack, see Administratum's guide, `docs/theme-packs.md`.
 

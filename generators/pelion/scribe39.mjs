@@ -39,5 +39,6 @@ frames.scroll = [
   '..........',
 ];
 const layout = [['E 0', 'E 1', 'E 2', 'W 0', 'W 1', 'W 2', 'S 0', 'S 1', 'S 2', 'N 0', 'N 1', 'N 2', 'scroll'], ['N think', 'N wonder', 'N stretch'].filter(n => frames[n])];
-const anchors = { feet: [16, 34], scroll: [20, 13] };
+// glyph N / glyph S: the Antigravity twin-star on the himation, where the flat sheet puts it (scribe.mjs)
+const anchors = { feet: [16, 34], scroll: [20, 13], 'glyph N': [10, 20], 'glyph S': [15, 20] };
 console.log(writeSheet('pelion/scribe39', frames, layout, { app: 'adm-themes generators/pelion/scribe39.mjs', anchors }));

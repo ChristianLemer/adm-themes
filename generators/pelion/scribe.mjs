@@ -296,7 +296,9 @@ for (const [n, f] of Object.entries(frames)) {
   if (f.length !== h || f.some(r => r.length !== w)) throw new Error(`${n}: not ${w}x${h}`);
 }
 // arm: the forearm's elbow over the back view's right upper arm, armL its mirror over the left
-const anchors = { feet: [16, 34], arm: [18, 10], armL: [6, 10], scroll: [26, 14] };
+// glyph up / glyph down: where an Antigravity session's twin-star sits on the himation (its 7 x 6 top-left), on the
+// back below the band and clear of the forearms at the table, on the front's swag folds
+const anchors = { feet: [16, 34], arm: [18, 10], armL: [6, 10], scroll: [26, 14], 'glyph up': [10, 20], 'glyph down': [15, 20] };
 const layout = [['down 0', 'down 1', 'down 2', 'up 0', 'up 1', 'up 2', 'right 0', 'right 1', 'right 2'], ['up think', 'up wonder', 'up stretch', 'arm']];
 // run as a script, write the sheet; imported (scribe39.mjs), only lend the frames
 if (import.meta.url === (await import('node:url')).pathToFileURL(process.argv[1]).href) {
