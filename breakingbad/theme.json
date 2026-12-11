@@ -32,7 +32,7 @@
     "skull39",
     "honours",
     "lift",
-    "enclave", "roomcog"],
+    "enclave", "roomcog", "mailbox", "mailbox39"],
   "px": {
     "0": "#9aa6ac",
     "1": "#c7d0d4",
@@ -388,6 +388,8 @@
     "ui: white lab sheets, the Br Ba green as the accent",
     "text.inRooms: the rooms plan's words",
     "palette: k #26282b, visor #2f3a40, skin #f0c8a0, goatee #7a5230, white #fafafa, blue #3a6ea5, yellow #f2c230, steel #9aa3a8, steelDark #6b767c, wall #e9edf0, floor #c7d0d4, base #9aa6ac, green #5f9e5a, liquid #8fd3ff",
-    "art roomcog (0.11): the room computer the lab's workstation, drawn flat: a steel cabinet with a dark monitor set in it, a yellow and black hazard plate on a stalk above, steel panels and drawers; lit, the cook's blue readout on the screen. The CI lamps keep the base iron posts, steel in this palette"
+    "art roomcog (0.11): the room computer the lab's workstation, drawn flat: a steel cabinet with a dark monitor set in it, a yellow and black hazard plate on a stalk above, steel panels and drawers; lit, the cook's blue readout on the screen. The CI lamps keep the base iron posts, steel in this palette",
+    "art mailbox, mailbox39 (0.22): the mailbox a stainless-steel drop safe, drawn flat: a letter slot near its top, a blue label band, a plain steel face where the red seal hangs while letters wait, a yellow and black hazard band, a dark steel base; in 2.5D the same safe as a steel box with the flat front on its face. The archive shelf is the base bookcase, white like the lab's fittings in this palette",
+    "scribe, scribe39 anchors (0.22): glyph up / glyph down (glyph N / glyph S) put an Antigravity session's twin-star on the hazmat suit, on the back between the shoulders and on the chest; set by hand in the sheets' JSON (the scribe sheets have no generator here)"
   ]
 }
