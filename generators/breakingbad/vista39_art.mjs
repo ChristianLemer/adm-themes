@@ -1,14 +1,15 @@
 // Breaking Bad's landmarks (tools/vista39_art/breakingbad.mjs, run as `node tools/vista39_art.mjs breakingbad`;
 // docs/theme-packs.md "Landmarks"): what stands out in the desert round the superlab in the 3D view, each carved from its
 // views as a visual hull.
-//   laundry   the industrial laundry over the lab (the first by name: it stands closest, behind the hall): the main hall
+//   camper    the cook's RV (the first by name: it stands closest, behind the hall, where it shows), at a camper's size,
+//             parked on a low butte so it stands clear of the fog: the boxy cream body, its stripes, the cab-over bunk and
+//             windscreen, the side windows and the door, the wheels, the roof's air unit, the rear ladder
+//   laundry   the industrial laundry over the lab: the main hall
 //             in ribbed steel siding under a saw-tooth roof, a clerestory of windows, its lit sign over the door, two
 //             round stacks banded, the loading dock's annex with its roll-up doors
 //   mesa      a great mesa on an irregular footprint (its plan T): sheer banded cliffs, a pale cap rock, a scree foot
 //   pollos    Los Pollos Hermanos: a low stuccoed restaurant with a band of windows under its sloping roof, the tall pole
 //             with its lit sign high over the road
-//   rv        the RV (the cook's camper), at a camper's size: the boxy cream body, its stripes, the cab-over
-//             bunk and windscreen, the side windows and the door, the wheels, the roof's air unit, the rear ladder
 // Chars: the vista slots ('1' dark trim and shadow, '2' walls and rock, shaded by face in 3D, '3' a lighter band, '4'
 // pale rims), 'w' a dark window, 'f' a lit sign (at most 1.5 % of a view's ink); windows 2x2 cells on the even grid
 // counted from the bottom left (in the drawing: windows become trim once the views are set to their world size by
@@ -73,21 +74,25 @@ function pollos() {
   return { 'pollos S': S.rows(), 'pollos E': E.rows() };
 }
 
-function rv() {
-  const U = 76, D = 24, H = 40, S = new View(U, H), E = new View(D, H), W = new View(D, H);
+function camper() {
+  const U = 76, D = 24, B = 26, H = 40 + B, S = new View(U, H), E = new View(D, H), W = new View(D, H);
+  // the butte it is parked on: a low flat-topped rock, its cliffs banded, so the camper stands clear of the fog
+  for (const [V, w] of [[S, U], [E, D], [W, D]]) { for (let z = 0; z < B; z++) { const sd = z < 6 ? Math.round((6 - z) * 0.6) : 0; V.fill(sd, w - 1 - sd, z, z, '2'); } for (let z = 8; z < B; z += 6) V.fill(0, w - 1, z, z, '1'); V.fill(0, w - 1, B - 1, B - 1, '4'); }
+  const up = (V) => { const set = V.set.bind(V), fill = V.fill.bind(V), paint = V.paint.bind(V), cell = V.cell.bind(V); return { set: (x, z, c) => set(x, z + B, c), fill: (a, b2, z0, z1, c) => fill(a, b2, z0 + B, z1 + B, c), paint: (a, b2, z0, z1, c) => paint(a, b2, z0 + B, z1 + B, c), cell: (x, z, c) => cell(x, z + B, c) }; };
+  const sS = up(S), sE = up(E), sW = up(W);
   // S: the profile, the cab at the left. The body, its stripes, the cab-over bunk, the windscreen, the windows, the door
-  S.fill(10, 73, 7, 32, '4'); S.fill(0, 12, 7, 22, '4'); S.fill(2, 16, 23, 32, '4');
-  S.paint(0, 73, 15, 16, '2'); S.paint(0, 73, 18, 18, '1'); S.paint(0, 73, 9, 9, '2');
-  S.fill(1, 6, 13, 20, '1'); // the windscreen, the side glass
-  for (const x of [22, 34, 52, 62]) { S.cell(x, 24, 'w'); S.cell(x + 2, 24, 'w'); }
-  S.fill(42, 47, 8, 26, '1'); S.paint(43, 46, 20, 24, '2'); // the door, its window
-  S.fill(38, 48, 33, 36, '3'); // the roof's air unit
-  for (const x of [10, 56]) { for (let z = 0; z <= 8; z++) { const hw = Math.round(4.5 * Math.sqrt(Math.max(0, 1 - ((z - 4) / 4.5) ** 2))); S.fill(x + 4 - hw, x + 4 + hw, z, z, '1'); } S.fill(x + 3, x + 5, 3, 5, '3'); } // the wheels, their hubs
+  sS.fill(10, 73, 7, 32, '4'); sS.fill(0, 12, 7, 22, '4'); sS.fill(2, 16, 23, 32, '4');
+  sS.paint(0, 73, 15, 16, '2'); sS.paint(0, 73, 18, 18, '1'); sS.paint(0, 73, 9, 9, '2');
+  sS.fill(1, 6, 13, 20, '1'); // the windscreen, the side glass
+  for (const x of [22, 34, 52, 62]) { sS.cell(x, 24, 'w'); sS.cell(x + 2, 24, 'w'); }
+  sS.fill(42, 47, 8, 26, '1'); sS.paint(43, 46, 20, 24, '2'); // the door, its window
+  sS.fill(38, 48, 33, 36, '3'); // the roof's air unit
+  for (const x of [10, 56]) { for (let z = 0; z <= 8; z++) { const hw = Math.round(4.5 * Math.sqrt(Math.max(0, 1 - ((z - 4) / 4.5) ** 2))); sS.fill(x + 4 - hw, x + 4 + hw, z, z, '1'); } sS.fill(x + 3, x + 5, 3, 5, '3'); } // the wheels, their hubs
   // E: the rear, its window and ladder; W: the front, the windscreen, the bunk over it
-  for (const V of [E, W]) { V.fill(1, D - 2, 7, 32, '4'); V.paint(1, D - 2, 15, 16, '2'); V.fill(1, 4, 0, 8, '1'); V.fill(D - 5, D - 2, 0, 8, '1'); V.fill(8, 15, 33, 36, '3'); }
-  E.cell(8, 22, 'w'); E.cell(10, 22, 'w'); E.cell(12, 22, 'w'); E.fill(18, 18, 8, 32, '1'); E.fill(19, 19, 8, 32, '1');
-  W.fill(3, D - 4, 12, 20, '1'); W.fill(4, D - 5, 7, 9, '3'); // the windscreen, the bumper
-  return { 'rv S': S.rows(), 'rv E': E.rows(), 'rv W': W.rows() };
+  for (const V of [sE, sW]) { V.fill(1, D - 2, 7, 32, '4'); V.paint(1, D - 2, 15, 16, '2'); V.fill(1, 4, 0, 8, '1'); V.fill(D - 5, D - 2, 0, 8, '1'); V.fill(8, 15, 33, 36, '3'); }
+  sE.cell(8, 22, 'w'); sE.cell(10, 22, 'w'); sE.cell(12, 22, 'w'); sE.fill(18, 18, 8, 32, '1'); sE.fill(19, 19, 8, 32, '1');
+  sW.fill(3, D - 4, 12, 20, '1'); sW.fill(4, D - 5, 7, 9, '3'); // the windscreen, the bumper
+  return { 'camper S': S.rows(), 'camper E': E.rows(), 'camper W': W.rows() };
 }
 
 // Each landmark's views made smaller by a factor (nearest sample, the same on every view of a landmark, so the views
@@ -98,4 +103,4 @@ const shrink = (frames, by) => Object.fromEntries(Object.entries(frames).map(([n
   return [n, Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => { const c = rows[Math.min(h - 1, Math.floor((y + 0.5) / k))][Math.min(w - 1, Math.floor((x + 0.5) / k))]; return c === 'w' ? '1' : c; }).join(''))];
 }));
 
-export default () => shrink({ ...laundry(), ...mesa(), ...pollos(), ...rv() }, { laundry: 0.5, mesa: 0.5, pollos: 0.45, rv: 0.34 });
+export default () => shrink({ ...camper(), ...laundry(), ...mesa(), ...pollos() }, { camper: 0.45, laundry: 0.5, mesa: 0.5, pollos: 0.45 });
