@@ -1,6 +1,9 @@
 {
   "format": 1,
   "name": "Breaking Bad",
+  "vista3d": "terrain",
+  "plinth": "crag",
+  "crown": ["bunker", "pipes"],
   "world": "breakingbad",
   "worldName": "Breaking Bad",
   "art": [
@@ -32,7 +35,7 @@
     "skull39",
     "honours",
     "lift",
-    "enclave", "roomcog", "mailbox", "mailbox39"],
+    "enclave", "roomcog", "mailbox", "mailbox39", "vista", "vista39"],
   "px": {
     "0": "#9aa6ac",
     "1": "#c7d0d4",
@@ -197,6 +200,11 @@
       "c": "#b8a07a",
       "C": "#9a8462"
     },
+    "vistaDay": {"1": "#3a3028", "2": "#5a4a38", "3": "#76624a", "4": "#9a8a70", "5": "#c8bca4", "sky": ["#8a8c8c", "#c2b8a6"], "haze": "#9a9080", "deep": "#2a241e", "lit": "#d8b070"},
+    "vistaNight": {"1": "#0c0d12", "2": "#141620", "3": "#1c1f2a", "4": "#2a2e3c", "5": "#6a7080", "sky": ["#04050c", "#121626"], "haze": "#1e2230", "deep": "#04050a", "lit": "#a08050"},
+    "windowVistaDay": {"u": "#8a8478", "v": "#7a7062", "g": "#8a8478", "h": "#8a8478", "x": "#8a8478", "c": "#7a7062", "C": "#6a6052"},
+    "windowVistaNight": {"u": "#141620", "v": "#121420", "g": "#141620", "h": "#141620", "x": "#141620", "c": "#121420", "C": "#101218"},
+    "windowVistaGlass": "ghxcC",
     "windowNight": {
       "u": "#1c2433",
       "v": "#2a2620",
@@ -390,6 +398,8 @@
     "palette: k #26282b, visor #2f3a40, skin #f0c8a0, goatee #7a5230, white #fafafa, blue #3a6ea5, yellow #f2c230, steel #9aa3a8, steelDark #6b767c, wall #e9edf0, floor #c7d0d4, base #9aa6ac, green #5f9e5a, liquid #8fd3ff",
     "art roomcog (0.11): the room computer the lab's workstation, drawn flat: a steel cabinet with a dark monitor set in it, a yellow and black hazard plate on a stalk above, steel panels and drawers; lit, the cook's blue readout on the screen. The CI lamps keep the base iron posts, steel in this palette",
     "art mailbox, mailbox39 (0.22): the mailbox a stainless-steel drop safe, drawn flat: a letter slot near its top, a blue label band, a plain steel face where the red seal hangs while letters wait, a yellow and black hazard band, a dark steel base; in 2.5D the same safe as a steel box with the flat front on its face. The archive shelf is the base bookcase, white like the lab's fittings in this palette",
-    "scribe, scribe39 anchors (0.22): glyph up / glyph down (glyph N / glyph S) put an Antigravity session's twin-star on the hazmat suit, on the back between the shoulders and on the chest; set by hand in the sheets' JSON (the scribe sheets have no generator here)"
+    "scribe, scribe39 anchors (0.22): glyph up / glyph down (glyph N / glyph S) put an Antigravity session's twin-star on the hazmat suit, on the back between the shoulders and on the chest; set by hand in the sheets' JSON (the scribe sheets have no generator here)",
+    "art vista (0.25): the New Mexico desert round the superlab, drawn flat (vista3d terrain): far the Sandia range, mid flat-topped mesas and buttes with pale rims and strata, near low rocks, yuccas and a prickly pear, low the desert floor with pebbles and scrub; nothing thin in the layers (the relief would raise a pylon as a needle of rock). Sky: the sun to the south by day, a full moon by night, a dense field of stars. The window's painted desert turns to dusk glass under the vista (windowVistaDay / Night, windowVistaGlass)",
+    "art vista39 (0.25): the landmarks in 3D: laundry (the industrial laundry over the lab, saw-tooth roof, a tall chimney, its lit sign; first by name, it stands closest), mesa (a great flat-topped mesa, banded, a scree foot), tower (a water tower on four legs). The hall's base: plinth crag, crown bunker and pipes"
   ]
 }

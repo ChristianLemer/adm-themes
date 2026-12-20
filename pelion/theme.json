@@ -1,9 +1,12 @@
 {
   "format": 1,
   "name": "School of Chiron · Marble",
+  "vista3d": "terrain",
+  "plinth": "crag",
+  "crown": ["braziers", "lanterns"],
   "world": "pelion",
   "worldName": "Pelion",
-  "art": ["scribe", "scribe39", "adept", "adept39", "room-walls", "room-floor", "room-doors", "room-pipes", "workstations", "walls", "fire", "skull", "skull39", "gate", "cogitator", "magos", "magos39", "sanctum", "clutter", "petitions", "commits", "refectorium", "breakout", "enclave", "honours", "lift", "suzerain", "watch", "watch39", "roomcog", "cimain", "cilamp", "mailbox", "mailbox39"],
+  "art": ["scribe", "scribe39", "adept", "adept39", "room-walls", "room-floor", "room-doors", "room-pipes", "workstations", "walls", "fire", "skull", "skull39", "gate", "cogitator", "magos", "magos39", "sanctum", "clutter", "petitions", "commits", "refectorium", "breakout", "enclave", "honours", "lift", "suzerain", "watch", "watch39", "roomcog", "cimain", "cilamp", "mailbox", "mailbox39", "vista", "vista39"],
   "px": {
     "0": "#8c9196",
     "1": "#dde4e8",
@@ -146,6 +149,11 @@
     "searchlight": "#ffd890",
     "windowDay": { "u": "#8ab8dc", "o": "#c4dcea", "v": "#2f6a8f", "Z": "#245878", "g": "#e8f2f6", "x": "#7e98a8", "a": "#fff4d0", "h": "#8ab8dc" },
     "windowNight": { "u": "#141c30", "o": "#1e2a42", "v": "#0e1a2c", "Z": "#08111e", "g": "#4a5e7e", "x": "#0a1220", "a": "#141c30", "h": "#e8e4d0" },
+    "vistaDay": {"1": "#2a302c", "2": "#3a423b", "3": "#525a52", "4": "#8a8a80", "5": "#b8b6aa", "sky": ["#5a6570", "#9a9c94"], "haze": "#7a807c", "deep": "#1a2226", "lit": "#d0a060"},
+    "vistaNight": {"1": "#0a0d12", "2": "#10151c", "3": "#182029", "4": "#3a4250", "5": "#6a7080", "sky": ["#05070d", "#141c2a"], "haze": "#20283a", "deep": "#04060a", "lit": "#9c7444"},
+    "windowVistaDay": {"u": "#5a6268", "o": "#5a6268", "v": "#4a5258", "Z": "#454d53", "g": "#5a6268", "x": "#5a6268", "a": "#5a6268", "h": "#5a6268"},
+    "windowVistaNight": {"u": "#10151c", "o": "#10151c", "v": "#10151c", "Z": "#10151c", "g": "#10151c", "x": "#10151c", "a": "#10151c", "h": "#10151c"},
+    "windowVistaGlass": "oZgxah",
     "backdrop": "#1a1e24",
     "backdropLit": "#262b33",
     "backdropEdge": "#20242b",
@@ -336,6 +344,8 @@
     "art scribe39, adept39, magos39: the 2.5D figures are the flat ones set in the four directions (S the front, N the back, E the profile, W its mirror), the helpers' glyph in profile on the satchel at the back hip; the scribes' gestures at the table from behind (N think, wonder, stretch); Chiron as the flat view draws him",
     "art roomcog, cimain, cilamp (0.11): the room computer the room's mechanism, an olive-wood cabinet under a blue pediment with a bronze rosette, a bronze dial readable unlit (rim, ticks and hub bright on a darker field), its ticks glowing amber round a bright hub while a shell runs; in 2.5D it stands on its marble plinth, a step wider with a marble top, the pediment in relief; the department's main lamp a bronze lantern on a fluted marble column; each student's CI lamp a small bronze lamp-stand on a marble shaft (the lenses keep the app's signal colours, and as the base lamps since Administratum #44 the verdict reads without colour: running the round lens, a pass a bright check, a fail a dark X, unlit a flat dark glass)",
     "art mailbox, mailbox39 (0.22): the mailbox a herm of Hermes, the messenger: a square marble pillar under his bearded head (dark curls, open eyes, grey beard), a marble capital with the letter slot under it where the red seal hangs while letters wait, a painted blue band, a stepped marble plinth; in 2.5D the same herm as solids (the flat face on its front, his curls round the back). The archive shelf is the base bookcase, olive-wood pigeonholes filling with papyrus scrolls, already Pelion's in its palette",
-    "art scribe, scribe39 anchors (0.22): glyph up / glyph down (glyph N / glyph S in 2.5D) put an Antigravity session's twin-star on the himation, on the back below the band, on the front's swag folds"
+    "art scribe, scribe39 anchors (0.22): glyph up / glyph down (glyph N / glyph S in 2.5D) put an Antigravity session's twin-star on the himation, on the back below the band, on the front's swag folds",
+    "art vista (0.25): the world outside the stoa, land with no city (vista3d terrain): far Ossa and Olympus beyond the gulf, Olympus snow-capped, a beacon fire on a far peak; mid the wooded slopes of Pelion, cypresses on the crests, a small Doric temple of white marble on a spur with its altar fire and a thread of smoke; near the ridge close by, olive trees and cypresses; low the Aegean, ripples in bands and a few crests. West faces lit (the afternoon sun). Sky: the sun to the west by day, a waning moon to the east by night (slot 5, an extra slot of the vista inks), sparse stars. ink.vistaDay a low-saturation overcast over grey-green land, vistaNight a blue night; the window's painted scene (sky, sea, island, sun) turns to dusk glass under the vista (windowVistaDay / Night, windowVistaGlass)",
+    "art vista39 (0.25): the landmarks in 3D: cave (Chiron's crag, the dark mouth of his cave and a fire inside; first by name, it stands closest, behind the hall), signal (a stone signal tower with its beacon fire), temple (a Doric temple of white marble on a rock spur, its peristyle kept round the edge by the plan T). The hall's base: plinth crag, crown braziers and lanterns"
   ]
 }
