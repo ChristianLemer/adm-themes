@@ -103,4 +103,4 @@ const shrink = (frames, by) => Object.fromEntries(Object.entries(frames).map(([n
   return [n, Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => { const c = rows[Math.min(h - 1, Math.floor((y + 0.5) / k))][Math.min(w - 1, Math.floor((x + 0.5) / k))]; return c === 'w' ? '1' : c; }).join(''))];
 }));
 
-export default () => shrink({ ...camper(), ...laundry(), ...mesa(), ...pollos() }, { camper: 0.45, laundry: 0.5, mesa: 0.5, pollos: 0.45 });
+export default () => shrink({ ...camper(), ...laundry(), ...mesa(), ...pollos() }, { camper: 0.34, laundry: 0.5, mesa: 0.5, pollos: 0.45 });
