@@ -5,10 +5,6 @@
 //   cave     the summit of Pelion (the first by name: it stands closest, behind the hall): a jagged twin-peaked crag on a
 //            rounded footprint, ledges across its faces, the arched mouth of Chiron's cave with his fire inside, a path
 //            of steps climbing to it in zigzags
-//   chiron   the centaur's statue in white marble on a stepped pedestal, drawn from its four sides: S and N the two
-//            profiles (the horse body, four legs, the tail; the man rising from the horse's chest, his arm holding a bow
-//            up before him, his head under a wreath), W its front (the chest, the arms spread to the bow), E its rear
-//            (the croup, the tail down its middle, the man's back)
 //   signal   a round signal tower (its plan a circle): a tapering stone drum on a stepped foot, a door, slit windows,
 //            a corbelled gallery, merlons, the beacon fire in its iron basket on top
 //   temple   a Doric temple of white marble on a fortified rock: the rampart's courses and crenels, the stylobate's three
@@ -16,7 +12,8 @@
 //            of triglyphs, the cornice, the pediment with its acroteria, the tiled roof, the altar fire before it
 // Chars: the vista slots ('1' dark trim, joints and shadow, '2' rock and stone, shaded by face in 3D, '3' a lighter
 // stone, '4' marble), 'w' a dark window, 'f' a fire (at most 1.5 % of a view's ink); windows whole 2x2 cells on the even
-// grid counted from the bottom left. Seeded: the same bytes on every run.
+// grid counted from the bottom left (in the drawing: windows become trim once the views are set to their world size by
+// shrink, below). Seeded: the same bytes on every run.
 
 // A view W wide, H tall, drawn bottom up: set(x, z) with z 0 the bottom row.
 class View {
@@ -55,56 +52,6 @@ function cave() {
   for (let z = 4, x = 74, dir = -1; z < 43; z++) { S.paint(x, x + 2, z, z, '3'); x += dir; if (x < 46 || x > 80) dir = -dir; }
   S.paint(44, 52, 43, 43, '3');
   return { 'cave S': S.rows(), 'cave E': E.rows(), 'cave T': T.rows() };
-}
-
-function chiron() {
-  const U = 80, D = 28, H = 150, S = new View(U, H), E = new View(D, H), W = new View(D, H);
-  // the pedestal: a stepped plinth, the die with its inscription band, a cornice
-  for (const [V, w] of [[S, U], [E, D], [W, D]]) {
-    V.fill(0, w - 1, 0, 3, '2'); V.fill(2, w - 3, 4, 7, '3'); V.fill(4, w - 5, 8, 31, '2');
-    V.fill(4, w - 5, 18, 20, '1'); V.fill(3, w - 4, 32, 34, '3'); V.fill(2, w - 3, 35, 36, '2');
-  }
-  const b = 37; // the statue stands on b
-  // S, the profile facing left. The near foreleg raised and bent at the knee, the far one planted; the hind legs, one a
-  // little back; the hooves
-  S.fill(22, 25, b, b + 21, '4'); S.fill(21, 26, b, b + 1, '3');
-  S.fill(16, 19, b + 12, b + 21, '4'); for (let k = 0; k < 5; k++) S.fill(15 - k, 18 - k, b + 11 - k, b + 12 - k, '4'); S.fill(10, 13, b + 6, b + 7, '3');
-  S.fill(50, 53, b, b + 21, '4'); S.fill(49, 54, b, b + 1, '3');
-  for (let z = b; z <= b + 21; z++) { const x = 58 - Math.round((z - b) * 0.12); S.fill(x, x + 3, z, z, '4'); } S.fill(57, 62, b, b + 1, '3');
-  // the body: the chest rounded at the front, the belly curving up to the flanks, the croup round at the back
-  for (let x = 14; x <= 63; x++) {
-    const t = (x - 14) / 49, bot = b + 24 - Math.round(4 * Math.sin(Math.PI * t)) + (t < 0.1 ? Math.round((0.1 - t) * 40) : 0) + (t > 0.92 ? Math.round((t - 0.92) * 60) : 0);
-    const top = b + 36 + Math.round(2 * Math.sin(Math.PI * t)) - (t > 0.86 ? Math.round((t - 0.86) * 35) : 0);
-    S.fill(x, x, bot, top, '4');
-  }
-  for (let x = 16; x <= 60; x++) { const t = (x - 14) / 49; S.paint(x, x, b + 24 - Math.round(4 * Math.sin(Math.PI * t)) + 1, b + 24 - Math.round(4 * Math.sin(Math.PI * t)) + 1, '3'); } // the belly's shade
-  // the tail, falling from the croup in a curve
-  for (let k = 0; k <= 24; k++) { const x = 63 + Math.round(7 * Math.sin((k / 24) * Math.PI * 0.6)), z = b + 34 - k; S.fill(x, x + 2, z, z, '3'); }
-  // the man rising from the chest: the waist, the torso widening to the shoulders, the neck, the head, the beard, the wreath
-  for (let z = b + 36; z <= b + 60; z++) { const t = (z - b - 36) / 24, l = 17 - Math.round(3 * t), rr = 22 + Math.round(3 * t); S.fill(l, rr, z, z, '4'); }
-  S.paint(13, 26, b + 44, b + 45, '3'); // the himation's band across him
-  S.fill(18, 21, b + 61, b + 62, '4'); S.fill(17, 22, b + 63, b + 70, '4'); S.fill(15, 18, b + 61, b + 66, '3'); S.fill(16, 23, b + 69, b + 70, '3');
-  // his left arm forward, holding the great bow upright; the bow's arc, its string; his right elbow drawn back
-  S.fill(4, 13, b + 54, b + 56, '4');
-  for (let z = b + 30; z <= b + 82; z++) { const t = (z - (b + 56)) / 26, x = 4 - Math.round(4 * Math.sqrt(Math.max(0, 1 - t * t))); S.fill(x, x + 1, z, z, '3'); }
-  for (let z = b + 31; z <= b + 81; z++) S.set(5, z, '1');
-  S.fill(25, 31, b + 56, b + 58, '4'); S.fill(29, 31, b + 52, b + 58, '4');
-  // N: the other profile, S seen from behind
-  const N = new View(U, H); N.px = S.px.map(r => [...r].reverse());
-  // W, the front (the left side, -x): the forelegs (the raised one shorter), the chest, the torso widening to the
-  // shoulders, the head, the bow's hand and the bow edge-on before him, the drawn elbow; E, the rear: the hind legs, the
-  // croup, the tail down its middle, the man's back, his elbow and the bow behind; both narrow, centred on 14
-  for (const V of [E, W]) {
-    V.fill(6, 21, b + 22, b + 36, '4'); V.fill(7, 20, b + 20, b + 21, '4');
-    for (let z = b + 36; z <= b + 60; z++) { const t = (z - b - 36) / 24; V.fill(11 - Math.round(3 * t), 16 + Math.round(3 * t), z, z, '4'); }
-    V.fill(12, 15, b + 61, b + 62, '4'); V.fill(11, 16, b + 63, b + 70, '4'); V.fill(10, 17, b + 69, b + 70, '3');
-    V.fill(4, 8, b + 54, b + 56, '4'); V.fill(4, 5, b + 30, b + 82, '3'); V.fill(19, 23, b + 52, b + 58, '4');
-  }
-  W.fill(8, 11, b + 12, b + 21, '4'); W.fill(16, 19, b, b + 21, '4'); W.fill(15, 20, b, b + 1, '3'); W.fill(8, 11, b + 6, b + 11, '4');
-  W.paint(7, 20, b + 44, b + 45, '3'); W.fill(12, 15, b + 61, b + 66, '3'); // the band, the beard
-  E.fill(8, 11, b, b + 21, '4'); E.fill(16, 19, b, b + 21, '4'); E.fill(7, 12, b, b + 1, '3'); E.fill(15, 20, b, b + 1, '3');
-  E.fill(12, 15, b + 10, b + 34, '3'); // the tail down the croup
-  return { 'chiron S': S.rows(), 'chiron E': E.rows(), 'chiron N': N.rows(), 'chiron W': W.rows() };
 }
 
 function signal() {
@@ -151,4 +98,12 @@ function temple() {
   return { 'temple S': S.rows(), 'temple E': E.rows() };
 }
 
-export default () => ({ ...cave(), ...chiron(), ...signal(), ...temple() });
+// Each landmark's views made smaller by a factor (nearest sample, the same on every view of a landmark, so the views
+// keep sharing their sizes): the drawing is made at a comfortable size, then set to the scale it stands at in the
+// world. A window cell does not survive the sampling whole, so windows become dark trim ('1'); a fire keeps its place.
+const shrink = (frames, by) => Object.fromEntries(Object.entries(frames).map(([n, rows]) => {
+  const k = by[n.split(' ')[0]] ?? 1, h = rows.length, w = rows[0].length, H = Math.max(1, Math.round(h * k)), W = Math.max(1, Math.round(w * k));
+  return [n, Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => { const c = rows[Math.min(h - 1, Math.floor((y + 0.5) / k))][Math.min(w - 1, Math.floor((x + 0.5) / k))]; return c === 'w' ? '1' : c; }).join(''))];
+}));
+
+export default () => shrink({ ...cave(), ...signal(), ...temple() }, { cave: 0.45, signal: 0.5, temple: 0.5 });

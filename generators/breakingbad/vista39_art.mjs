@@ -7,11 +7,12 @@
 //   mesa      a great mesa on an irregular footprint (its plan T): sheer banded cliffs, a pale cap rock, a scree foot
 //   pollos    Los Pollos Hermanos: a low stuccoed restaurant with a band of windows under its sloping roof, the tall pole
 //             with its lit sign high over the road
-//   rv        the RV (the cook's camper), oversized as a landmark is: the boxy cream body, its stripes, the cab-over
+//   rv        the RV (the cook's camper), at a camper's size: the boxy cream body, its stripes, the cab-over
 //             bunk and windscreen, the side windows and the door, the wheels, the roof's air unit, the rear ladder
 // Chars: the vista slots ('1' dark trim and shadow, '2' walls and rock, shaded by face in 3D, '3' a lighter band, '4'
 // pale rims), 'w' a dark window, 'f' a lit sign (at most 1.5 % of a view's ink); windows 2x2 cells on the even grid
-// counted from the bottom left.
+// counted from the bottom left (in the drawing: windows become trim once the views are set to their world size by
+// shrink, below).
 
 class View {
   constructor(W, H) { this.W = W; this.H = H; this.px = Array.from({ length: H }, () => Array(W).fill('.')); }
@@ -67,7 +68,7 @@ function pollos() {
   }
   S.fill(26, 33, 2, 13, '1'); // the door
   // the tall pole and its sign, high over the road: S the sign's face, E its edge
-  S.fill(52, 53, 2, 56, '1'); S.fill(42, 62, 56, 70, '3'); S.fill(43, 61, 57, 69, '1'); S.fill(44, 60, 58, 68, '4'); S.fill(48, 56, 61, 63, 'f'); // the sign: a pale panel, its name lit across it
+  S.fill(52, 53, 2, 56, '1'); S.fill(42, 62, 56, 70, '3'); S.fill(43, 61, 57, 69, '1'); S.fill(44, 60, 58, 68, '4'); S.fill(49, 55, 62, 63, 'f'); // the sign: a pale panel, its name lit across it
   E.fill(30, 31, 2, 56, '1'); E.fill(29, 32, 56, 70, '3');
   return { 'pollos S': S.rows(), 'pollos E': E.rows() };
 }
@@ -89,4 +90,12 @@ function rv() {
   return { 'rv S': S.rows(), 'rv E': E.rows(), 'rv W': W.rows() };
 }
 
-export default () => ({ ...laundry(), ...mesa(), ...pollos(), ...rv() });
+// Each landmark's views made smaller by a factor (nearest sample, the same on every view of a landmark, so the views
+// keep sharing their sizes): the drawing is made at a comfortable size, then set to the scale it stands at in the
+// world. A window cell does not survive the sampling whole, so windows become dark trim ('1'); a fire keeps its place.
+const shrink = (frames, by) => Object.fromEntries(Object.entries(frames).map(([n, rows]) => {
+  const k = by[n.split(' ')[0]] ?? 1, h = rows.length, w = rows[0].length, H = Math.max(1, Math.round(h * k)), W = Math.max(1, Math.round(w * k));
+  return [n, Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => { const c = rows[Math.min(h - 1, Math.floor((y + 0.5) / k))][Math.min(w - 1, Math.floor((x + 0.5) / k))]; return c === 'w' ? '1' : c; }).join(''))];
+}));
+
+export default () => shrink({ ...laundry(), ...mesa(), ...pollos(), ...rv() }, { laundry: 0.5, mesa: 0.5, pollos: 0.45, rv: 0.34 });
