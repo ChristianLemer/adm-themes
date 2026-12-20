@@ -6,10 +6,12 @@
 //   mid   the slopes of Pelion: rounded wooded shoulders, dark cypresses on the crests, a small Doric temple of white
 //         marble on a spur, the flame of its altar and a thin thread of smoke
 //   near  the ridge close by: rock, olive trees with round crowns, slender cypresses
-//   low   the Aegean below: a dark sea, its ripples in bands, small and thin toward the horizon, larger toward the
-//         viewer, a few crests catching the light (the sea the 2.5D view fills its corners with)
+//   low   the Aegean below, in its own blue slots: a dark sea (6), its ripples in bands (7), small and thin toward the
+//         horizon, larger toward the viewer, a few crests catching the light (3) (the sea the 2.5D view fills its
+//         corners with)
 // The light comes from the west in the afternoon: the west faces are lit. Seeded: every run writes the same bytes.
-// Slots: 1 2 3 the land, dark to light; 4 marble and snow; 5 the sky bodies' light (an extra slot of the vista inks);
+// Slots: 1 2 3 the land, dark to light; 4 marble and snow; 5 the sky bodies' light, 6 7 the sea (extra slots of the vista
+// inks);
 // f a fire; s smoke; '.' clear.
 import { SIZES, HORIZON, lcg, int, Layer } from './kit.mjs';
 
@@ -110,15 +112,15 @@ function near() {
   return L.rows();
 }
 
-// low: the sea seen from the slope: a dark field (1), bands of ripples (2) small and close near the horizon (row 0) and
+// low: the sea seen from the slope: a dark blue field (6), bands of ripples (7) small and close near the horizon (row 0) and
 // longer and further apart toward the viewer, a few crests catching the light (3). Solid everywhere (the seam).
 function low() {
   const r = lcg(0x9e14), [W, H] = SIZES.low, L = new Layer(W, H);
-  L.fill(0, 0, W, H, '1');
+  L.fill(0, 0, W, H, '6');
   for (let y = 1; y < H; y += 1 + Math.floor(y / 10)) {
     const len = 2 + Math.floor(y / 6);
     for (let x = int(r, 0, 12); x < W; x += len + int(r, 4 + y, 16 + 2 * y)) {
-      L.fill(x, y, len, 1, '2');
+      L.fill(x, y, len, 1, '7');
       if (r() < 0.08) L.fill(x + 1, y, Math.max(1, len - 2), 1, '3');
     }
   }
