@@ -1,0 +1,5 @@
+{"format": 1,
+  "notes": "Pelion's school on the floor it had before its white pebbles: sand and slate gaps, the sanctum on a terracotta field. Everything else is Pelion's.",
+  "carpet": ["#b48468", "#98694e"], "wash": "rgba(140,104,64,.08)", "room": "rgba(120,98,70,.3)",
+  "hall": {"floor": {"hex": "#d2b88e", "layer": "smooth", "tile": 160},
+    "pattern": {"kind": "tiles", "size": 8, "hex": "#8c785c", "wide": 0.5, "alpha": 0.55}, "channel": ["#a88e6c", "#3f7a9a", "#7cc4e4"]}}

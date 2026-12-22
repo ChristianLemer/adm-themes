@@ -9,7 +9,7 @@ theme folders (`pelion/`, `pelion-terra/`, `breakingbad/`), so everything else h
 | Path | What | Shipped |
 |---|---|---|
 | `pelion/`, `breakingbad/` | the worlds: `theme.json` (colours, wording, the `art` list and its `notes`) and sprite sheets (`<family>.png` + `.json`) | yes |
-| `pelion-terra/` | a style of Pelion (`base: "pelion"`): its own `px` for slots 1 2 3 and one sheet, the floor Pelion had before (its generator is `room-floor.mjs` at `00df42a`); nothing to draw, it follows Pelion | yes |
+| `pelion-terra/` | a style of Pelion (`base: "pelion"`): its own `px` for slots 1 2 3 and one sheet, the floor Pelion had before (its generator is `room-floor.mjs` at `00df42a`); nothing to draw, it follows Pelion; its `hd.json` holds only its floor's colours | yes |
 | `pack.json` | the pack's name and format | yes |
 | `generators/<world>/` | the scripts that draw each sheet, one per art family (see `generators/README.md`) | no |
 | `.hd/<world>*.py` | the Blender scripts of a world's 3D HD models (`<world>/hd-models.json` + `.bin`; `<world>/hd.json` is its look). Any change to them needs a whole build with Administratum's `tools/hd_art/worlds/build.py` | no |

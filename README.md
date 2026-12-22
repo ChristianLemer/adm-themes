@@ -11,6 +11,8 @@ Claude Code sessions. A pack is data only: colours, wording and sprite sheets. I
 | `pelion-terra/` | Pelion · Terra | A style of Pelion: the same school, on the sand and terracotta pebble floor Pelion had before its white one. Its only sheet is that floor |
 | `breakingbad/` | Breaking Bad | The superlab under the laundry, drawn flat: one outline colour and flat fills, cooks in hazmat suits, the Br Ba tiles as the one decoration. Its own art for every family, and its vista: the New Mexico desert, mesas under a starry sky, the camper, the laundry, a mesa and Los Pollos Hermanos in 3D (needs Administratum 0.25) |
 
+All three also have a 3D HD version (*View > 3D HD*; needs Administratum 0.29).
+
 ## Install
 
 In Administratum: **Settings > Themes > Added themes**, type
