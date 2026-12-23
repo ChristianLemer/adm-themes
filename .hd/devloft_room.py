@@ -44,12 +44,20 @@ def desk(lectern=False, far=False):  # a standing desk, its oak top on two lifti
     if lectern: return
     for k, c in enumerate((NOTES[0], NOTES[2], NOTES[4])): bx(17+k*2.8, 19.2+k*2.8, 7.15, 7.3, T+15-(k % 2)*.4, T+17-(k % 2)*.4, c)
     lathe('smooth', [(1.7, 0), (2.1, .9), (1.8, 2), (.9, 2.5), (.05, 2.6)], 12, (58, 16.6, T), YELLOW, jit=0); lathe('smooth', [(1.1, 0), (1.35, .9), (1, 1.9), (.05, 2.2)], 12, (58, 17.2, T+2.3), YELLOW, jit=0); box('smooth', 57.4, 58.6, 18.2, 19.3, T+2.9, T+3.4, '#e8792e', .15)  # the duck one explains the bug to
-def console(far=False):
-    box('wood', 2, 26, 1.6, 12.6, 9, 10.2, OAK, b_(far, .35), jit=.04)
-    for u in (4, 23): tube('smooth', [(u+.6, 3, 9), (u-.8 if u < 9 else u+2, 2.4, 0)], .55, 5, BLACK, smooth=False); tube('smooth', [(u+.6, 11.4, 9), (u-.8 if u < 9 else u+2, 12, 0)], .55, 5, BLACK, smooth=False)
-    box('smooth', 7, 21, 5, 12, 10.2, 10.9, ALU, b_(far, .25), jit=0)
-    if not far: bx(8.2, 19.8, 6.6, 10.2, 10.9, 11.05, INK); mug(24, 8, 10.2, GRN)
-    with at(tr(14, 5, 10.9), rot('x', .16)): box('smooth', -7, 7, -.5, .4, 0, 8.4, ALU, b_(far, .2), jit=0); screen(-6.2, 6.2, .8, 7.6, .95, 0, SCRW, .5, INK)
+def lifts(us, v0, v1, T, far=False):  # a small standing desk's lifting columns, each on its foot
+    m = (v0+v1)/2
+    for u in us: box('smooth', u-1.1, u+1.1, m-1.1, m+1.1, 1.2, T*.52, BLACK, b_(far, .25), jit=0); box('smooth', u-.8, u+.8, m-.8, m+.8, T*.52, T-1.2, GREY, 0, jit=0); box('smooth', u-1.3, u+1.3, v0, v1, .1, 1.3, BLACK, b_(far, .4), jit=0)
+def console(far=False):  # 28 x 14 x 20: a helper's small standing desk, a laptop
+    T = 15.4; box('wood', 2, 26, 1.6, 12.6, T-1.2, T, OAK, b_(far, .35), jit=.04); lifts((6, 22), 2.4, 11.8, T, far)
+    box('smooth', 8.4, 19.6, 5.4, 11, T, T+.6, ALU, b_(far, .2), jit=0)
+    if not far: bx(9.4, 18.6, 6.6, 9.6, T+.6, T+.75, INK)
+    with at(tr(14, 5.4, T+.6), rot('x', .16)): box('smooth', -5.6, 5.6, -.45, .35, 0, 5.9, ALU, b_(far, .2), jit=0); screen(-4.9, 4.9, .6, 5.3, .85, 0, SCRW, .4, INK)
+    if not far: mug(23.4, 8.4, T, GRN)
+def roomcog(far=False):  # 32 x 10 x 24: the team's shared screen on a standing desk
+    T = 15.6; box('wood', .8, 31.2, .6, 9.4, T-1.2, T, OAK, b_(far, .35), jit=.04); lifts((6, 26), .8, 9.2, T, far)
+    box('smooth', 12.4, 19.6, 1.8, 5, T, T+.4, ALU, 0); box('smooth', 15.2, 16.8, 2.4, 3.2, T+.4, T+3, ALU, 0)
+    box('smooth', 7.4, 24.6, 2.8, 4.4, T+1.4, 25.8, INK, b_(far, .3), jit=0); screen(8.2, 23.8, T+2.2, 25, 5, 0, SCRW, .5, INK)
+    if not far: keyboard(10.4, 20.4, 6, 8.8, T, 8, 3, BLACK, '#e8e2d4'); mug(27.4, 5.6, T, MUST)
 def cogitator(far=False):  # 164 x 24 x 98: a rack at each end, between them a plywood wall: the screens, the task boards
     box('smooth', .6, 163.4, .8, 22.6, 0, .9, BLACK, 0)
     for i, (a, b) in enumerate(((2, 25), (139, 162))): O.rack(a, b, far, i)
@@ -205,11 +213,11 @@ def hill(k, far=False):  # what stands round the workshop, 1190 high at the most
 
 WARM_ = dict(NAVY=GRN, NAVYL=GRND, ACC=MUST, SKY='#d7b98a', TOP=OAK, GREYD=BLACK)
 def w(mod, f, **c): return lambda far=False: worn(mod, f, far, **{**{k: v for k, v in WARM_.items() if hasattr(mod, k)}, **c})
-OFFICE = {'roomcog': (w(O, O.roomcog, GREY=PLY, ALU=CREAM_), 900, 300), 'HONOURS': (w(W_, W_.honours, GREYD=OAKD, NAVY='#2f3a34', NAVYL=GRN), 1100, 600), 'MAILBOX': (w(W_, W_.mailbox, NAVY=MUST), 900, 220),
+OFFICE = {'HONOURS': (w(W_, W_.honours, GREYD=OAKD, NAVY='#2f3a34', NAVYL=GRN), 1100, 600), 'MAILBOX': (w(W_, W_.mailbox, NAVY=MUST), 900, 220),
           'CENSER': (w(W_, W_.censer, NAVY=BLACK), 700, 300), 'HANGING_B': (w(W_, W_.hanging_b, NAVY='#c4704e'), 1100, 420), 'BOOKS': (w(S_, S_.books, GREYD='#a9573f'), 500, 120), 'CANDLES': (w(S_, S_.candles, NAVY='#c4704e'), 1400, 440),
           'PAPER_STACK': (w(S_, S_.paper_stack), 500, 160), 'LOOSE_A': (w(S_, S_.loose_a), 90, 30), 'LOOSE_B': (w(S_, S_.loose_b), 110, 30), 'SHELF_ARCHIVE': (w(S_, S_.archive, GREYD='#a9573f'), 2200, 500),
           'BRAZIER': (w(S_, S_.brazier, BRASS=OAKD), 900, 440), 'RECAFF': (w(S_, S_.recaff, GREY=PLY, ALU=CREAM_, INK='#a63f2e'), 1400, 540), 'BENCH': (w(S_, S_.bench, NAVYL=MUST, ALU=BLACK), 400, 160), 'TABLE': (w(S_, S_.table, ALU=BLACK), 2600, 860)}
-T_ = {'desk': (desk, 3300, 1100), 'lectern': (lambda far=False: desk(True, far), 2900, 900), 'console': (console, 900, 300), 'COGITATOR': (cogitator, 9000, 3000), 'LORD_DESK': (lord_desk, 2600, 900), 'THRONE': (armchair, 2600, 760),
+T_ = {'desk': (desk, 3300, 1100), 'lectern': (lambda far=False: desk(True, far), 2900, 900), 'console': (console, 900, 300), 'roomcog': (roomcog, 1100, 300), 'COGITATOR': (cogitator, 9000, 3000), 'LORD_DESK': (lord_desk, 2600, 900), 'THRONE': (armchair, 2600, 760),
       'WINDOW': (window, 1400, 300), 'GATE': (gate, 900, 400), 'LEAF': (leaf, 300, 150), 'PILASTER': (pilaster, 740, 160), 'HANGING': (bike, 2200, 1000), 'COG_MECH': (neon, 1200, 860), 'BANNER': (banner, 700, 300), 'SEAL': (headphones, 540, 300),
       'SHELF': (shelf, 4000, 1300), 'SHELF_B': (lambda far=False: shelf(True, far), 4000, 1300), 'CRATE': (beanbag, 1400, 420), 'SCROLL_PILE': (reads, 600, 140), **{f'TOWER_{k}': ((lambda k: lambda far=False: hill(k, far))(k), 2600, 640) for k in range(3)}, **OFFICE}
 PIECES = T_

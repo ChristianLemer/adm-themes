@@ -25,19 +25,21 @@ def desk(lectern=False, far=False):
     if not lectern: paper(56, 17, 6.4, 8, T, -.08, 5); cyl('smooth', (5.6, 7, T+1.7), 1.3, 3.4, 12, .2, NAVY); [cyl('smooth', (5+i*.6, 6.8+(i % 2)*.6, T+4), .2, 4, 5, 0, (RED, ACC, INK)[i]) for i in range(3)]
     for k, c in enumerate(('#ffe27a', '#ffffff', '#bfe0c4')): bx((W-11 if not lectern else 3.4)+k*3.1, (W-11 if not lectern else 3.4)+2.5+k*3.1, 2.4, 2.75, 29.6-(k % 2)*.5, 32.1-(k % 2)*.5, c)  # notes pinned to the felt
 
-def console(far=False):  # 28 x 14 x 20: a helper's small table, a laptop
-    box('smooth', 2, 26, 1.6, 12.6, 9, 10.2, TOP, b_(far, .35), jit=.01)
-    for u in (4, 23): box('smooth', u, u+1.2, 3, 11.4, 0, 9, ALU, b_(far, .25))
-    bx(5, 23, 3, 3.6, 3, 9, GREY); box('smooth', 7, 21, 5, 12, 10.2, 10.9, ALU, b_(far, .25), jit=0)
-    if not far: bx(8.2, 19.8, 6.6, 10.2, 10.9, 11.05, INK)
-    with at(tr(14, 5, 10.9), rot('x', .16)): box('smooth', -7, 7, -.5, .4, 0, 8.4, ALU, b_(far, .2), jit=0); screen(-6.2, 6.2, .8, 7.6, .95, 0, SCRW, .5, INK)
-    if not far: paper(24, 7, 2.6, 5, 10.2, 0, 2)
+def console(far=False):  # 28 x 14 x 20: a helper's small table to stand at, a laptop
+    T = 15.4; box('smooth', 2, 26, 1.6, 12.6, T-1.2, T, TOP, b_(far, .35), jit=.01)
+    for u in (4, 23): box('smooth', u, u+1.2, 3, 11.4, 0, T-1.2, ALU, b_(far, .25))
+    bx(5, 23, 3, 3.6, 7, T-1.2, GREY)
+    box('smooth', 8.4, 19.6, 5.4, 11, T, T+.6, ALU, b_(far, .2), jit=0)
+    if not far: bx(9.4, 18.6, 6.6, 9.6, T+.6, T+.75, INK)
+    with at(tr(14, 5.4, T+.6), rot('x', .16)): box('smooth', -5.6, 5.6, -.45, .35, 0, 5.9, ALU, b_(far, .2), jit=0); screen(-4.9, 4.9, .6, 5.3, .85, 0, SCRW, .4, INK)
+    if not far: paper(23, 8, 2.8, 5, T, 0, 2)
 
-def roomcog(far=False):  # 32 x 10 x 24: a low cabinet, the department's shared screen on it
-    box('smooth', 1.4, 30.6, 1, 8.4, 1, 8.6, GREY, b_(far, .4), jit=.01); bx(2.4, 29.6, 2, 7.6, 0, 1, INK); box('smooth', .8, 31.2, .8, 9, 8.6, 9.6, TOP, b_(far, .25), jit=.01)
-    for u in (2, 16.4): box('smooth', u, u+13.6, 8.2, 8.9, 1.6, 8.1, ALU, b_(far, .2), jit=.01); bx(u+5.2, u+8.4, 8.9, 9.3, 6.4, 7, GREYD)
-    box('smooth', 11, 21, 3, 7, 9.6, 10.2, ALU, 0); box('smooth', 15, 17, 4, 5, 10.2, 13, ALU, 0)
-    box('smooth', 5, 27, 4, 6, 11.4, 23.8, INK, b_(far, .4), jit=0); screen(6, 26, 12.4, 22.8, 6.7, 0, SCRW, .6, INK)
+def roomcog(far=False):  # 32 x 10 x 24: a cabinet to stand at, the department's shared screen on it
+    T = 15.6; box('smooth', 1.4, 30.6, 1, 8.4, 1, T-1, GREY, b_(far, .4), jit=.01); bx(2.4, 29.6, 2, 7.6, 0, 1, INK); box('smooth', .8, 31.2, .8, 9, T-1, T, TOP, b_(far, .25), jit=.01)
+    for u in (2, 16.4):
+        for a, b in ((1.6, 9.4), (9.9, T-1.4)): box('smooth', u, u+13.6, 8.2, 8.9, a, b, ALU, b_(far, .2), jit=.01); bx(u+5.2, u+8.4, 8.9, 9.3, b-1.7, b-1.1, GREYD)
+    box('smooth', 12.4, 19.6, 2.8, 6.6, T, T+.4, ALU, 0); box('smooth', 15.2, 16.8, 4, 4.8, T+.4, T+3, ALU, 0)
+    box('smooth', 7.4, 24.6, 4.2, 5.8, T+1.4, 25.8, INK, b_(far, .3), jit=0); screen(8.2, 23.8, T+2.2, 25, 6.4, 0, SCRW, .5, INK)
 
 def lord_desk(far=False):  # 88 x 20 x 22 (the app hangs SEAL at v 20), top 17.5: walnut, a glass award, a leather pad, a laptop, a folder to sign
     T = 17.5; box('wood', 1, 87, 1, 19.8, T-1.8, T, WAL, b_(far, .5), jit=.03); bx(1.6, 86.4, 1.6, 19.4, T-2.4, T-1.8, BRASS)

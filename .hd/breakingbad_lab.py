@@ -41,12 +41,12 @@ def desk(lectern=False, far=False):
     paper(33 if lectern else 46, 17, 7, 5.6, T, .12, 3); beaker(39 if lectern else 53.6, 17.4, T, 1.7, 4); cyl('smooth', (5 if lectern else 8, 16.4, T+1.9), 1.7, 3.8, 12, .3, GREEN); cyl('smooth', (5 if lectern else 8, 16.4, T+3.82), 1.3, .2, 10, 0, '#2a1a10')
     if not lectern: beaker(49, 6, T, 1.5, 3.6, YELLOW)
 
-def console(far=False):  # 28 x 14 x 20: Gale's station
-    cupboard(3, 25, 9.6, 11.4, 1, far, 1.4); worktop(2, 26, 1.6, 12.6, 9.6, far)
-    box('smooth', 4.4, 23.6, 3, 7.6, 9.6, 19.4, STEEL, 0 if far else .6, jit=.01); screen(6.4, 21.6, 11.2, 18, 8.4, 0, rim=.9, frame=K)
+def console(far=False):  # 28 x 14 x 20: Gale's station, a bench to stand at
+    T = 15.2; cupboard(3, 25, T, 11.4, 2, far, 1.4); worktop(2, 26, 1.6, 12.6, T, far)
+    box('smooth', 5.6, 20.4, 3, 7, T, 21.9, STEEL, 0 if far else .5, jit=.01); screen(7.2, 18.8, T+1.6, 21, 7.7, 0, rim=.7, frame=K)
     if not far:
-        for i in range(3): lit(7+i*1.6, 7.9+i*1.6, 7.6, 8, 10.1, 10.7, [GREEN, YELLOW, RED][i], .5)
-        beaker(24, 10, 9.6, 1, 2.8)
+        for i in range(3): lit(8+i*1.6, 8.9+i*1.6, 7, 7.4, T+.4, T+.9, [GREEN, YELLOW, RED][i], .5)
+        beaker(23, 9, T, 1, 2.8)
 
 def roomcog(far=False):  # 32 x 10 x 24: the department's terminal under its hazard plate
     for u in (4, 25): bx(u, u+3, 2, 7, 0, 2, IRON)

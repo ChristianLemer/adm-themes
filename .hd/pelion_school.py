@@ -31,10 +31,10 @@ def lectern():
     T = 20.6; table(1, 43, 2, 22.6, T); pedestal(8, 12.4, 8, 14, 0, T-3.6); pedestal(36, 12.4, 8, 14, 0, T-3.6); bx(12, 32, 9.4, 11, 8, 11.4, MARBLE, b=.3)
     diptych(18, 7.2, T, 8.6, 11); sheet(18, 16.8, 11, 7.6, T, .06, 4); stylus(27.6, 17, T, .5); lamp(38, 8.6, T, 1.1)
     if fine(): roll(32, 16.6, T+1, 8.6, 1., PAPYRUS, .2); pot(6, 7.4, T, 6.4, BLACK, CLAY, 'hydria')
-def console():  # 28 x 14 x 20
-    T = 9.4; table(3, 25, 1.6, 12.6, T, 2); pedestal(14, 7, 9, 7, 0, T-2.6)
-    with at(tr(12.6, 5.6, T), rot('x', .16)): leaf_(15, 9.6, 0)
-    if fine(): stylus(16, 10.6, T, .25); roll(22.6, 8.4, T+.8, 5.4, .8, PAPYRUS, 1.2); lathe('smooth', [(.8, 0), (1.1, .4), (1.2, 1.7), (.9, 1.7), (.8, .8)], 10, (6, 10.6, T), CLAY)
+def console():  # 28 x 14 x 20: a helper's marble stand, high enough to write at standing
+    T = 15.2; table(3, 25, 1.6, 12.6, T, 2); pedestal(14, 7, 9, 7, 0, T-2.6)
+    with at(tr(12.6, 5.6, T), rot('x', .16)): leaf_(11.4, 6.6, 0)
+    if fine(): stylus(16, 10.6, T, .25); roll(22, 8.4, T+.8, 5.4, .8, PAPYRUS, 1.2); lathe('smooth', [(.8, 0), (1.1, .4), (1.2, 1.7), (.9, 1.7), (.8, .8)], 10, (5.4, 10.2, T), CLAY)
 def pediment(u0, u1, v0, v1, z, h, field=BLUE, boss=GILT):  # a gable: its raking cornice round a painted field
     m = (u0+u1)/2; prism('smooth', [(u0, z), (u1, z), (u1, z+.9), (m, z+h), (u0, z+.9)], v0, v1, .15 if fine() else 0, MARBLE, .01)
     s = h/(u1-u0)*2; k = 2.2 if h > 5 else 1.5; prism('smooth', [(u0+k*2.4, z+k*.7), (u1-k*2.4, z+k*.7), (m, z+h-k*1.1)], v1-.2, v1+.18, 0, field, 0)
