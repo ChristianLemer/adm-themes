@@ -42,7 +42,10 @@ def duct(b=False, far=False):  # 26 x 100: the extraction duct, floor to pipes, 
     box('smooth', 8, 18, 7.2, 8, k-6, k+6, K, 0)
     for i in range(3 if far else 6): bx(8, 18, 7.8, 8.7, k-5.4+i*(4 if far else 2), k-4.4+i*(4 if far else 2), CHROME)
     if not far: rivets([(u, q) for u in (6.6, 13, 19.4) for q in z[1:-1]], 8.4, CHROME, .5)
-def cog_mech(far=False): tile(20, 18, .4, 35, 'Br', '35', far)  # 36 x 3 x 36 behind the master
+def cog_mech(far=False):  # 36 x 3 x 36 behind the master, clear of the chair: the tile on two steel feet
+    with at(tr(0, -1.7, 0)):
+        for u in (7, 30.6): bx(u, u+2.4, .2, 1.4, 0, 6, STEELD); bx(u-.8, u+3.2, -.2, 5, 0, 1.2, STEELD)
+        tile(20, 20, .4, 35, 'Br', '35', far)
 def banner(far=False):  # 24 x 30: the board on its feet, the two tiles
     for u in (4, 18.6): bx(u, u+1.4, .6, 2, 0, 6, STEELD); bx(u-.8, u+2.2, -1.4, 4.2, 0, .9, STEELD)
     box('smooth', 1, 23, .4, 2, 4.6, 29.6, K, 0 if far else .3, jit=0); bx(1.8, 22.2, 1.9, 2.3, 5.4, 28.8, WHITE)

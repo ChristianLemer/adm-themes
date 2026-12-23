@@ -51,14 +51,17 @@ def hanging_b(far=False):  # a tall planting on its steel trellis
         D = np.array((math.sin(a), .35, -math.cos(a)*.8)); D /= np.linalg.norm(D); S_ = np.cross(D, (0, 1, 0)); S_ /= np.linalg.norm(S_); C = np.array((u, v, z)); P = [C-D*s, C+S_*s*.6, C+D*s, C-S_*s*.6, C+(0, .7, 0)]
         V = [(p[0], -max(.7, p[1]), p[2]) for p in P]; F = [(4, 0, 1), (4, 1, 2), (4, 2, 3), (4, 3, 0)]; n_ = np.cross(np.subtract(V[0], V[4]), np.subtract(V[1], V[4])); F = F if n_[1] < 0 else [f[::-1] for f in F]
         add('leather', V, F, [(V[i][0]*TILE, V[i][2]*TILE) for f in F for i in f], (LEAF_, LEAFD, '#6aa56a')[k % 3], .1)
-def clock(far=False):  # 36 x 3 x 36 behind the manager: a wall clock
-    n = 14 if far else 36; cyl('smooth', (20, 1.2, 18), 15, 1.8, n, .4, INK, 'v'); disc(20, 2.2, 18, 13.6, .5, '#fbfbf8', 'smooth', n, 0)
-    for k in range(12):
-        a = k*math.pi/6
-        with at(tr(20, 2.45, 18), rot('y', a)): bx(-.35 if k % 3 else -.55, .35 if k % 3 else .55, 0, .3, 10 if k % 3 else 8.8, 12.6, INK)
-    for a, l, w in ((-1.05, 7.4, .55), (1.05, 10.4, .4)):
-        with at(tr(20, 2.7, 18), rot('y', a)): bx(-w, w, 0, .3, -1.6, l, INK)
-    disc(20, 3, 18, 1, .4, ACC, 'smooth', 10, 0)
+def clock(far=False):  # 36 x 3 x 36 behind the manager, clear of the chair: a big clock on its steel foot
+  with at(tr(0, -1.7, 0)):
+    box('smooth', 10, 30, -.2, 5, 0, 1.2, INK, 0 if far else .4, jit=0); box('smooth', 17.6, 22.4, .2, 2, 1, 7, GREYD, 0 if far else .3, jit=0)
+    with at(tr(0, 0, 2.2)):
+        n = 14 if far else 36; cyl('smooth', (20, 1.2, 18), 15, 1.8, n, .4, INK, 'v'); disc(20, 2.2, 18, 13.6, .5, '#fbfbf8', 'smooth', n, 0)
+        for k in range(12):
+            a = k*math.pi/6
+            with at(tr(20, 2.45, 18), rot('y', a)): bx(-.35 if k % 3 else -.55, .35 if k % 3 else .55, 0, .3, 10 if k % 3 else 8.8, 12.6, INK)
+        for a, l, w in ((-1.05, 7.4, .55), (1.05, 10.4, .4)):
+            with at(tr(20, 2.7, 18), rot('y', a)): bx(-w, w, 0, .3, -1.6, l, INK)
+        disc(20, 3, 18, 1, .4, ACC, 'smooth', 10, 0)
 def banner(far=False):  # 24 x 30: a flip chart on its legs
     for u in (3, 20): tube('smooth', [(u+.5, 1.6, 26), (u-.4, 3.8, .2)], .5, 5 if far else 7, GREYD, smooth=False)
     tube('smooth', [(12, 1, 26), (12, -1.4, .3)], .5, 5, GREYD, smooth=False)

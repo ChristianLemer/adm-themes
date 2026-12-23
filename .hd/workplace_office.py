@@ -55,16 +55,16 @@ def lord_desk(far=False):  # 88 x 26 x 22, top 17.5: walnut, a leather pad, a la
 def binder_flat(u, v, z, col, far=False):
     with at(tr(u, v, z), rot('z', .08)): box('smooth', -5, 5, -4, 4, 0, 1.2, col, b_(far, .25), jit=.02); bx(-3, 3, -1.6, 1.4, 1.2, 1.35, PAPER)
 
-def throne(far=False):  # 36 x 24 x 40 in u 2..38, seat z 12: the manager's high leather chair
+def throne(far=False):  # 36 x 24 x 40 in u 2..38, seat z 12, its front short of the shins (v 16): the manager's high leather chair
     for k in range(5):
-        a = math.pi/2+2*math.pi*k/5; x, y = 20+10.6*math.cos(a), 12+9*math.sin(a)
-        tube('smooth', [(20, 12, 4), (x, y, 2.4)], 1, 5 if far else 7, ALU, smooth=False); cyl('smooth', (x, y, 1.3), 1.3, 1.6, 6 if far else 10, .3, INK, 'u')
-    cyl('smooth', (20, 12, 6), 1.9, 5, 8 if far else 12, .4, GREYD); s_ = 1 if far else 3; C = '#30333a'
-    box('leather', 8, 32, 4.6, 21, 8.2, 12, C, b_(far, 1.5), seg=s_, jit=.02)
-    for z0, z1, w in ((12.6, 21, 11.4), (20.6, 29.4, 11.8), (29, 39.4, 10)): box('leather', 20-w, 20+w, 1.6, 6.2, z0, z1, C, b_(far, 1.6), seg=s_, jit=.02)
-    box('smooth', 11, 29, .4, 2, 11, 36, INK, b_(far, .6), jit=0)
+        a = math.pi/2+2*math.pi*k/5; x, y = 20+10.6*math.cos(a), 8+7.6*math.sin(a)
+        tube('smooth', [(20, 8, 4), (x, y, 2.4)], 1, 5 if far else 7, ALU, smooth=False); cyl('smooth', (x, y, 1.3), 1.3, 1.6, 6 if far else 10, .3, INK, 'u')
+    cyl('smooth', (20, 8, 6), 1.9, 5, 8 if far else 12, .4, GREYD); s_ = 1 if far else 3; C = '#30333a'
+    box('leather', 8, 32, 1, 15.6, 8.2, 12, C, b_(far, 1.5), seg=s_, jit=.02)
+    for z0, z1, w in ((12.6, 21, 11.4), (20.6, 29.4, 11.8), (29, 39.4, 10)): box('leather', 20-w, 20+w, 0, 4, z0, z1, C, b_(far, 1.6), seg=s_, jit=.02)
+    box('smooth', 11, 29, -.8, .4, 11, 36, INK, b_(far, .6), jit=0)
     for s in (-1, 1):
-        u = 20+s*13; box('leather', u-1.8, u+1.8, 5, 17, 17.8, 19.8, C, b_(far, .8)); tube('smooth', [(20+s*10, 10, 10), (u, 10, 11), (u, 10, 18)], .9, 5 if far else 8, ALU, n=2 if far else 4)
+        u = 20+s*13; box('leather', u-1.8, u+1.8, 2, 14.4, 17.8, 19.8, C, b_(far, .8)); tube('smooth', [(20+s*10, 8, 10), (u, 8, 11), (u, 8, 18)], .9, 5 if far else 8, ALU, n=2 if far else 4)
 
 def rack(u0, u1, far=False, seed=0):  # a cabinet of servers behind its glass door
     R.seed(70+seed); w = u1-u0; box('smooth', u0, u1, 2, 18, 2, 88, INK, b_(far, .5), jit=0); bx(u0+1, u1-1, 3, 17, 0, 2, '#14171c'); n = 7 if far else 13; h = 80/n

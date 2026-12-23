@@ -29,7 +29,7 @@ def lanyard():  # the department's ribbon round the neck, a white badge
 def waistcoat(col=NAVY):
     op = lambda z: .12+np.clip(z-24.6, 0, 8)*.42
     def f(X):
-        q = shell(trunk, .55, op, 19.2, 31.6)(X); return smax(q, np.abs(X[0])-4.1+.35*ramp(X[2], 26, 30), .3)  # no sleeves
+        q = shell(trunk, .55, op, 19.2, 31.6)(X); return smax(q, np.abs(X[0])-4.1+.35*ramp(X[2], 26, 30)-2.6*ramp(-X[2], -25.5, -22.5), .3)  # no sleeves
     sdf('cloth', f, (-8, -6, 18.4), (8, 6, 33), .24, col, ratio=.1)
     for z in (20.6, 22.2, 23.8): y = front(trunk, .5, z); disc(.55, y+.7, z, .22, .16, BRASS, 'metal', 8, 0)
 def hair(col, side=1, h=.2):  # short, parted, a little volume on top

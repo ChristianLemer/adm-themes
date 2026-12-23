@@ -67,18 +67,21 @@ def hanging(b=False):  # 26 x 100
 def banner():  # 24 x 30
     rod([(.6, 1.6, 28.6), (23.4, 1.6, 28.6)], .8, '#d8a050', 8, 1, 'metal', False); woven(20, 5, 28.4, 2, RED, [(20, 27, LINEN), (6, 8, BLUE)]); v = 2.2
     meander(3, 21, 21, 4.6, v, BLUE); rosette(12, 14.6, v, 4); waves(3, 21, 8.4, 3, v, LINEN)
-def cog_mech():  # 36 x 3 x 36 behind the master: a bronze medallion, the centaur walking in a laurel wreath
-    n = 40 if fine() else 14; U, Z = 20, 18; ring('metal', circle(U, Z, 17.4, n), circle(U, Z, 15, n), .3, 2.9, '#e0aa58'); prism('metal', circle(U, Z, 15.4, n)[:-1], .3, 1.2, 0, '#4a5a4c', .02)
-    if fine():
-        for s in (-1, 1): leaves([(U+s*13.2*math.sin(a), 1.4, Z-13.2*math.cos(a)) for a in np.linspace(.12, 2.9, 9)], 13, 1.9, GILT, '#c89048', .7)
-        for k in range(36): a = 2*math.pi*k/36; lathe('metal', [(.55, 0), (.1, .5)], 6, (U+16.2*math.cos(a), 2.9, Z+16.2*math.sin(a)), GILT, 'v')
-    G = '#e6b45c'; P = lambda L, r: [(U+x, 1.4, Z+z) for x, z in L]
-    def limb(L, r0, r1): Q = P(L, 0); tube('smooth', Q, r0, 6 if fine() else 4, G, 1, smooth=False); 
-    with at(tr(U, 1.3, Z-1)):  # barrel and croup, flattened reliefs
-        for x, z, a, b in ((1, -1, 5.6, 2.6), (5.6, -.6, 3.2, 3.1), (-4, 0, 2.9, 3.2), (-4.6, 4.4, 1.9, 3.0)):
-            with at(tr(x, 0, z), sc(a, .8, b)): turn([(.05, -1), (.7, -.7), (1, 0), (.7, .7), (.05, 1)], (0, 0, 0), G, 12)
-        with at(tr(-5, 0, 9.2), sc(1.5, .9, 1.7)): turn([(.05, -1), (.7, -.7), (1, 0), (.7, .7), (.05, 1)], (0, 0, 0), G, 10)
-        for L, r in (([(-4.4, -2), (-6.8, -4.4), (-5.6, -7)], .75), ([(-3, -2.4), (-3, -5.4), (-3.4, -8.4)], .75), ([(5, -2.6), (6.6, -5.4), (5.6, -8.4)], .8), ([(7, -2), (8.8, -5), (8.8, -8.2)], .75), ([(8, 1.4), (10.4, 0), (10.6, -4)], .7), ([(-5.6, 6), (-8.4, 6.8), (-9.4, 9.6)], .62), ([(-3.6, 5.8), (-1.6, 3.8), (.6, 3)], .62), ([(-9.6, 11.6), (-9.2, 4), (-8.9, -3)], .28)): tube('smooth', [(x, .4, z) for x, z in L], r, 6 if fine() else 4, G, 3 if fine() else 1)
+def cog_mech():  # 36 x 3 x 36 behind the master, clear of the rock: a bronze medallion on its marble foot, the centaur walking in a laurel wreath
+  with at(tr(0, -.8, 0)):
+    bx(9, 31, -1, 4.6, 0, 2, MARBLE, b=.4); bx(12, 28, 0, 4, 2, 5, WHITE, b=.4)
+    with at(tr(0, 0, 2.4)):
+        n = 40 if fine() else 14; U, Z = 20, 18; ring('metal', circle(U, Z, 17.4, n), circle(U, Z, 15, n), .3, 2.9, '#e0aa58'); prism('metal', circle(U, Z, 15.4, n)[:-1], .3, 1.2, 0, '#4a5a4c', .02)
+        if fine():
+            for s in (-1, 1): leaves([(U+s*13.2*math.sin(a), 1.4, Z-13.2*math.cos(a)) for a in np.linspace(.12, 2.9, 9)], 13, 1.9, GILT, '#c89048', .7)
+            for k in range(36): a = 2*math.pi*k/36; lathe('metal', [(.55, 0), (.1, .5)], 6, (U+16.2*math.cos(a), 2.9, Z+16.2*math.sin(a)), GILT, 'v')
+        G = '#e6b45c'; P = lambda L, r: [(U+x, 1.4, Z+z) for x, z in L]
+        def limb(L, r0, r1): Q = P(L, 0); tube('smooth', Q, r0, 6 if fine() else 4, G, 1, smooth=False); 
+        with at(tr(U, 1.3, Z-1)):  # barrel and croup, flattened reliefs
+            for x, z, a, b in ((1, -1, 5.6, 2.6), (5.6, -.6, 3.2, 3.1), (-4, 0, 2.9, 3.2), (-4.6, 4.4, 1.9, 3.0)):
+                with at(tr(x, 0, z), sc(a, .8, b)): turn([(.05, -1), (.7, -.7), (1, 0), (.7, .7), (.05, 1)], (0, 0, 0), G, 12)
+            with at(tr(-5, 0, 9.2), sc(1.5, .9, 1.7)): turn([(.05, -1), (.7, -.7), (1, 0), (.7, .7), (.05, 1)], (0, 0, 0), G, 10)
+            for L, r in (([(-4.4, -2), (-6.8, -4.4), (-5.6, -7)], .75), ([(-3, -2.4), (-3, -5.4), (-3.4, -8.4)], .75), ([(5, -2.6), (6.6, -5.4), (5.6, -8.4)], .8), ([(7, -2), (8.8, -5), (8.8, -8.2)], .75), ([(8, 1.4), (10.4, 0), (10.6, -4)], .7), ([(-5.6, 6), (-8.4, 6.8), (-9.4, 9.6)], .62), ([(-3.6, 5.8), (-1.6, 3.8), (.6, 3)], .62), ([(-9.6, 11.6), (-9.2, 4), (-8.9, -3)], .28)): tube('smooth', [(x, .4, z) for x, z in L], r, 6 if fine() else 4, G, 3 if fine() else 1)
 def honours():  # 72 x 96: a marble stele; its title and four fields bronze tablets left plain, the app writes on them
     bx(0, 72, .3, 6.4, 0, 3, MARBLE, b=.5); bx(1.6, 70.4, .3, 5.2, 3, 6, WHITE, b=.4); bx(3, 69, .3, 3, 6, 90, MARBLE, b=.4); pediment(1.4, 70.6, .3, 4.4, 89.4, 6.4); bx(3, 69, 3, 3.5, 75.2, 76.4, RED)
     bx(6, 66, 2.9, 3.5, 78, 88.4, '#3a2818')

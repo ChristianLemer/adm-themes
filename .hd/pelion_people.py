@@ -58,7 +58,7 @@ def scribe_sit():
     dz = -4.2
     for s in (-1, 1): calf(s*2.8, -8.2, -8.5, 11.0, None); sandal(s*2.8, -8.7, STILL)
     def lap(X):  # the himation over the thighs, falling from the knees
-        A = np.abs(X[0]); Y = [A, X[1], X[2]]; q = smin(cap(Y, (1.6, .4, 14.9), (2.5, -7.9, 14.8), 3.5, 3.0), cap(Y, (1.7, -8.1, 14.6), (2.0, -8.5, 7.6), 2.9, 3.1), 2.0)
+        A = np.abs(X[0]); Y = [A, X[1], X[2]]; q = smin(cap(Y, (1.6, .4, 14.9), (2.5, -7.9, 14.8), 3.5, 3.0), cap(Y, (1.7, -8.1, 14.6), (2.4, -8.5, 7.6), 2.9, 3.3), 2.0)
         q = smin(q, ell(X, (0, .3, 16.6), (5.2, 4.1, 3.6)), 1.6); q = q-.32*np.sin(X[0]*2.1+X[1]*.35)*g(X[1], -5, 3.6)-.42*np.sin(X[0]*2.6+.6*np.sin(X[2]*.5))*ramp(13-X[2], 0, 5)-.2*np.sin(X[1]*1.7+X[0])*g(X[2], 15, 3)
         return smax(q, 7.7+.5*np.sin(X[0]*1.3)-X[2], .25)
     with ext(tint=2/4): sdf('cloth', lap, (-8, -14, 6), (8, 6, 21), .29, '#ffffff', ratio=.06)

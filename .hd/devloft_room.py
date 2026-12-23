@@ -79,15 +79,15 @@ def lord_desk(far=False):  # 88 x 26 x 22, top 17.5: a long board on trestles, p
     for k, (c, w) in enumerate(((GRN, 12), (MUST, 11), ('#a9573f', 10))):
         with at(tr(13, 12, T+k*1.7), rot('z', .1-k*.12)): box('smooth', -w/2, w/2, -4.2, 4.2, 0, 1.6, c, b_(far, .2), jit=.03); bx(-w/2+.3, w/2-.1, -4.3, 4.0, .3, 1.3, PAPER)
     paper(46, 9, 8, 9, T, .05, 0 if far else 5); paper(60, 13, 7, 9, T, -.15, 0 if far else 4)
-def armchair(far=False):  # 36 x 24 x 40 in u 2..38, seat z 12: a wide green armchair on wooden legs
+def armchair(far=False):  # 36 x 24 x 40 in u 2..38, seat z 12, its front short of the shins (v 16): a wide green armchair on wooden legs
     C, s_ = '#5b7f62', 1 if far else 3; g_ = 'cloth'; b = b_(far, 1.7)
     for u in (8, 32):
-        for v in (5, 20): tube('wood', [(20+(u-20)*.95, v, 6), (u+(1.6 if u > 20 else -1.6), v, 0)], 1, 5 if far else 8, OAKD, smooth=False)
-    box(g_, 5, 35, 3, 22, 4.6, 8.6, C, b, seg=s_, jit=.02); box(g_, 8.4, 31.6, 5, 22.6, 8.2, 12, '#6f9676', b, seg=s_, jit=.02)
-    box(g_, 6.4, 33.6, 1, 6, 8, 37, C, b_(far, 2.2), seg=s_, jit=.02); box(g_, 9, 31, 4.4, 7, 12, 34, '#6f9676', b, seg=s_, jit=.02)
-    for u in (3.4, 31.6): box(g_, u, u+5, 3, 21.6, 6, 19.6, C, b_(far, 2.1), seg=s_, jit=.02)
+        for v in (1.6, 13.4): tube('wood', [(20+(u-20)*.95, v, 6), (u+(1.6 if u > 20 else -1.6), v, 0)], 1, 5 if far else 8, OAKD, smooth=False)
+    box(g_, 5, 35, -.6, 15, 4.6, 8.6, C, b, seg=s_, jit=.02); box(g_, 8.4, 31.6, 1, 15.6, 8.2, 12, '#6f9676', b, seg=s_, jit=.02)
+    box(g_, 6.4, 33.6, -1.9, 2, 8, 35, C, b_(far, 2.2), seg=s_, jit=.02); box(g_, 9, 31, .6, 3.6, 12, 32.4, '#6f9676', b, seg=s_, jit=.02)
+    for u in (3.4, 31.6): box(g_, u, u+5, -1, 16.6, 6, 19.6, C, b_(far, 2.1), seg=s_, jit=.02)
     if not far:
-        with at(tr(12, 8, 13), rot('y', .3)): box('cloth', -3.6, 3.6, -1.4, 1.4, -.4, 7, MUST, 1.3, seg=3, jit=.02)  # a cushion
+        with at(tr(12, 5, 13), rot('y', .3)): box('cloth', -3.6, 3.6, -1.4, 1.4, -.4, 7, MUST, 1.3, seg=3, jit=.02)  # a cushion
 
 def window(far=False):  # 36 wide, the pane u 3..33, z 14..92: a workshop's window, its small panes in black steel
     ring('smooth', rect(1.4, 34.6, 11.6, 94.4), rect(3.4, 32.6, 14.4, 91.6), .5, 3, BLACK)
@@ -125,11 +125,14 @@ def bike(far=False):  # 26 x 100: a bike hung by its front wheel, a whiteboard u
     tube('smooth', [(7.4, 3.4, 78.4), (5, 3.4, 77.6)], .5, 5, ALU, smooth=False); tube('smooth', [(5, 1.6, 77.6), (5, 7, 77.6)], .5, 5, BLACK, smooth=False)
     disc(14, 4.4, 63, 2.2, .4, INK, 'smooth', 10 if far else 16, 0); tube('smooth', [(14, 4.8, 63), (17, 4.8, 60.4)], .4, 4, ALU, smooth=False); tube('smooth', [(15.4, 4.2, 61.4), (15.6, 4.2, 52.8)], .16, 3, INK, smooth=False)
     tube('smooth', [(14.5, .4, 94.6), (14.5, 4.4, 94.6), (14.5, 4.6, 92.2)], .5, 5, INK, smooth=False)  # the hook
-def neon(far=False):  # 36 x 3 x 36 behind the lead: braces in neon on an oak round
-    cyl('wood', (20, 1.1, 18), 16, 1.6, 16 if far else 34, .3, OAKD, 'v'); s = 5 if far else 7
+def neon(far=False):  # 36 x 3 x 36 behind the lead, clear of the chair: braces in neon on an oak round, on its easel
+  with at(tr(0, -1.6, 0)):
+    for u in (9, 31): tube('wood', [(20+(u-20)*.5, .6, 30), (u, .9, 0)], .7, 3 if far else 7, OAKD, smooth=False)
+    box('wood', 8, 32, -.2, 3.6, 2.4, 3.8, OAKD, 0 if far else .3, jit=.02)
+    cyl('wood', (20, 1.1, 19.8), 16, 1.6, 16 if far else 34, .3, OAKD, 'v'); s = 5 if far else 7
     with ext(e=.9):
-        for k in (-1, 1): tube('smooth', [(20+k*4, 2.8, 28), (20+k*7, 2.8, 27), (20+k*7.2, 2.8, 21), (20+k*10.4, 2.8, 18), (20+k*7.2, 2.8, 15), (20+k*7, 2.8, 9), (20+k*4, 2.8, 8)], .75, s, '#ffb347', 4)
-        for z in (14.4, 21.6): lathe('smooth', [(.05, -1.1), (1.1, 0), (.05, 1.1)], 8, (20, 2.8, z), '#7ff0c0')
+        for k in (-1, 1): tube('smooth', [(20+k*x, 2.8, z+1.8) for x, z in ((4, 28), (7, 27), (7.2, 21), (10.4, 18), (7.2, 15), (7, 9), (4, 8))], .75, s, '#ffb347', 4)
+        for z in (16.2, 23.4): lathe('smooth', [(.05, -1.1), (1.1, 0), (.05, 1.1)], 8, (20, 2.8, z), '#7ff0c0')
 def banner(far=False):  # 24 x 30: a whiteboard on its legs
     for u in (3, 20): tube('smooth', [(u+.5, 1.6, 26), (u-.4, 3.8, .2)], .5, 5 if far else 7, OAKD, smooth=False)
     tube('smooth', [(12, 1, 26), (12, -1.4, .3)], .5, 5, OAKD, smooth=False)

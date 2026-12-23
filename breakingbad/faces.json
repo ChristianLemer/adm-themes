@@ -475,26 +475,76 @@
             "d": 20
           },
           {
-            "name": "tank L",
+            "name": "tank L west",
             "rect": [
               4,
               6,
-              28,
+              6,
               82
             ],
-            "kind": "cyl",
-            "v": 15
+            "kind": "box",
+            "v": 7,
+            "d": 16
           },
           {
-            "name": "tank R",
+            "name": "tank L middle",
+            "rect": [
+              10,
+              6,
+              16,
+              82
+            ],
+            "kind": "box",
+            "v": 2,
+            "d": 26
+          },
+          {
+            "name": "tank L east",
+            "rect": [
+              26,
+              6,
+              6,
+              82
+            ],
+            "kind": "box",
+            "v": 7,
+            "d": 16
+          },
+          {
+            "name": "tank R west",
             "rect": [
               130,
               6,
-              28,
+              6,
               82
             ],
-            "kind": "cyl",
-            "v": 15
+            "kind": "box",
+            "v": 7,
+            "d": 16
+          },
+          {
+            "name": "tank R middle",
+            "rect": [
+              136,
+              6,
+              16,
+              82
+            ],
+            "kind": "box",
+            "v": 2,
+            "d": 26
+          },
+          {
+            "name": "tank R east",
+            "rect": [
+              152,
+              6,
+              6,
+              82
+            ],
+            "kind": "box",
+            "v": 7,
+            "d": 16
           }
         ]
       },

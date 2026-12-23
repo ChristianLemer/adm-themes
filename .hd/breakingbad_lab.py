@@ -79,16 +79,16 @@ def crystals(u, v, z, du, dv, n):
         a, q = k*2.39996, math.sqrt((k+.5)/n); h = R.uniform(1.1, 2.9)*(1.25-q*.7); r = R.uniform(.7, 1.3)
         with at(tr(u+du*q*math.cos(a), v+dv*q*math.sin(a), z), rot('y', R.uniform(-.5, .5)), rot('x', R.uniform(-.5, .5))), ext(e=.16): lathe('smooth', [(r, -.2), (r*.9, h*.6), (.1, h)], 4, (0, 0, 0), LIQ if k % 3 else '#9adcff', jit=.12)
 
-def throne(far=False):  # 36 x 24 x 40 in u 2..38, seat z 12: a grey office chair
+def throne(far=False):  # 36 x 24 x 40 in u 2..38, seat z 12, its front short of the shins (v 16): a grey office chair
     for k in range(5):
-        a = math.pi/2+2*math.pi*k/5; x, y = 20+10.6*math.cos(a), 12+9*math.sin(a)
-        tube('smooth', [(20, 12, 4), (x, y, 2.4)], 1, 5 if far else 7, STEEL, smooth=False); cyl('smooth', (x, y, 1.3), 1.3, 1.6, 6 if far else 10, .3, K, 'u')
-    cyl('smooth', (20, 12, 6), 1.9, 5, 8 if far else 12, .4, STEELD); b = 0 if far else 1.3; s_ = 1 if far else 3
-    box('leather', 9, 31, 4.6, 21, 8.4, 12, '#59636a', b, seg=s_, jit=.02); box('leather', 9, 31, 1.8, 6, 13.4, 39, '#59636a', b, seg=s_, jit=.02); box('smooth', 13, 27, .4, 2, 11, 34, K, 0 if far else .5)
+        a = math.pi/2+2*math.pi*k/5; x, y = 20+10.6*math.cos(a), 8+7.6*math.sin(a)
+        tube('smooth', [(20, 8, 4), (x, y, 2.4)], 1, 5 if far else 7, STEEL, smooth=False); cyl('smooth', (x, y, 1.3), 1.3, 1.6, 6 if far else 10, .3, K, 'u')
+    cyl('smooth', (20, 8, 6), 1.9, 5, 8 if far else 12, .4, STEELD); b = 0 if far else 1.3; s_ = 1 if far else 3
+    box('leather', 9, 31, 1, 15.6, 8.4, 12, '#59636a', b, seg=s_, jit=.02); box('leather', 9, 31, -.2, 3.8, 13.4, 39, '#59636a', b, seg=s_, jit=.02); box('smooth', 13, 27, -1, .1, 11, 34, K, 0 if far else .5)
     if not far:
-        for z in (20, 26.4, 32.6): tube('leather', [(9.8, 6.1, z), (20, 6.35, z), (30.2, 6.1, z)], .22, 4, IRON)
+        for z in (20, 26.4, 32.6): tube('leather', [(9.8, 3.9, z), (20, 4.15, z), (30.2, 3.9, z)], .22, 4, IRON)
     for s in (-1, 1):
-        u = 20+s*13; box('smooth', u-1.7, u+1.7, 5, 17, 18, 19.8, K, 0 if far else .6); tube('smooth', [(20+s*10, 10, 10), (u, 10, 11), (u, 10, 18)], .9, 5 if far else 8, STEEL, n=2 if far else 4)
+        u = 20+s*13; box('smooth', u-1.7, u+1.7, 2, 14.4, 18, 19.8, K, 0 if far else .6); tube('smooth', [(20+s*10, 8, 10), (u, 8, 11), (u, 8, 18)], .9, 5 if far else 8, STEEL, n=2 if far else 4)
 
 def valve(u, v, z, r, col=RED, far=False):  # a hand wheel facing south
     n = 8 if far else 14; ring('smooth', circle(u, z, r, n), circle(u, z, r*.72, n), v, v+.8, col); cyl('smooth', (u, v-.4, z), r*.2, 2.4, 8, 0, STEEL, 'v')
