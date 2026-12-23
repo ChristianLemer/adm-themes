@@ -23,6 +23,7 @@ def shelf(b=False):  # 64 x 10 x 42
         elif q == 'j': pot(m, 5.4, z0, 9.2, BLACK, CLAY, 'hydria')
         else: rolls(a+.4, c-.4, z0, z1, 1.4, 8.4, q, [None, RED, None, BLUE][k % 4])
     rack(1.4, 62.6, .4, 9, 1.4, 41.6, 6, 3, fill); [bx(u, u+3, .8, 8.6, 0, 1.6, WOODD, 'wood') for u in (2, 59)]
+@clear
 def archive():  # 32 x 6 x 40
     R.seed(9); rack(1, 31, .3, 5.4, 1, 39.6, 4, 4, lambda a, c, z0, z1, k: rolls(a+.3, c-.3, z0, z1, .9, 4.9, [6, 3, 5, 6, 6, 5, 6, 3][k % 8], [None, BLUE, None, RED][k % 4])); [bx(u, u+2.6, .6, 5, 0, 1.2, WOODD, 'wood') for u in (1.4, 28)]
 def paper_stack():  # 16 x 14 x 24: wax tablets, a red cord round the upper ones

@@ -30,6 +30,10 @@ def lit(u0, u1, v0, v1, z0, z1, col=AMBER, e=.4, b=0):
 def rect(u0, u1, z0, z1): return [(u0, z0), (u1, z0), (u1, z1), (u0, z1), (u0, z0)]
 def circle(u, z, r, n=16): return [(u+r*math.cos(2*math.pi*k/n), z+r*math.sin(2*math.pi*k/n)) for k in range(n+1)]
 def disc(u, v, z, r, d, col=BRONZE, mat='smooth', n=12, b=.2): cyl(mat, (u, v, z), r, d, n, b, col, 'v')  # facing south
+def clear(f):  # the archive shelf: the app stands it on the wall's line (the plinth comes 3 out) and raises a pilaster from its u 27.5 on
+    def g(*a, **k):
+        with at(tr(.4, 3.05, 0), np.diag([.835, .8, 1, 1])): f(*a, **k)
+    return g
 def screen(u0, u1, z0, z1, v, k=0, col=AMBER, back=WAX):  # wax the app writes on
     bx(u0-.2, u1+.2, v-1, v-.35, z0-.2, z1+.2, back)
     quad('screen', [(u0, v, z0), (u1, v, z0), (u1, v, z1), (u0, v, z1)], ((k, 0), (k+1, 0), (k+1, 1), (k, 1)), col)

@@ -21,6 +21,7 @@ def shelf(b=False, far=False):  # 64 x 10 x 42
                 if u < 54: flask(u+1, 5.2, z+1.1, 8, LIQ if R.random() < .7 else YELLOW, far)
                 u += 7
             u += R.uniform(.3, 1.8)
+@clear
 def archive(far=False):  # 32 x 6 x 40: the lab books
     R.seed(56); box('smooth', 0, 32, .2, 1, 0, 40, PANEL, 0)
     for u in (0, 30.8): box('smooth', u, u+1.2, .2, 5.8, 0, 40, WHITE, 0 if far else .2)
@@ -29,7 +30,7 @@ def archive(far=False):  # 32 x 6 x 40: the lab books
         u = 1.8
         while u < 27.6:
             w = 3.1 if not far else 6.4; w = min(w, 30.4-u)
-            if R.random() < .9: binder(u, 1.2, z, w-.2, 3.9, 9.4+R.random()*.8, [BLUE, GREEN, RED, WHITE, BLUE, K][R.randrange(6)], far)
+            if R.random() < .9: binder(u, 1.2, z, w-.2, 3.9, 9.4+R.random()*.8, [BLUE, GREEN, RED, WHITE, BLUE, K][R.randrange(6)], far, 0)
             u += w
 def carton(u, v, z, w, d, h, col=WHITE, rz=0, far=False):
     with at(tr(u, v, z), rot('z', rz)):
@@ -112,7 +113,7 @@ def mesa(k, far=False):  # what stands on the horizon, at a fifth of its size. T
         elif k == 1: rock(-60, 0, 92, 1190); rock(130, 50, 62, 1110)
         else: rock(0, 0, 125, 1130, 1., 1.25); rock(-150, -60, 46, 1185)
 
-T_ = {'SHELF': (shelf, 4200, 1100), 'SHELF_ARCHIVE': (archive, 2200, 500), 'PAPER_STACK': (paper_stack, 700, 160), 'BOOKS': (books, 500, 120), 'SCROLL_PILE': (scroll_pile, 500, 120), 'LOOSE_A': (loose_a, 120, 50), 'LOOSE_B': (loose_b, 110, 30),
+T_ = {'SHELF': (shelf, 6000, 1100), 'SHELF_ARCHIVE': (archive, 2200, 500), 'PAPER_STACK': (paper_stack, 700, 160), 'BOOKS': (books, 500, 120), 'SCROLL_PILE': (scroll_pile, 500, 120), 'LOOSE_A': (loose_a, 120, 50), 'LOOSE_B': (loose_b, 110, 30),
       'CRATE': (crate, 1400, 640), 'CANDLES': (candles, 2100, 950), 'BRAZIER': (brazier, 1100, 420), 'RECAFF': (recaff, 1300, 300), 'BENCH': (bench, 300, 120), 'TABLE': (table, 2700, 430)}
-PIECES = {**T_, 'SHELF_B': (lambda: shelf(True), 4200, 1100), **{f'TOWER_{k}': ((lambda k: lambda: mesa(k))(k), 1400, 640) for k in range(3)}}
+PIECES = {**T_, 'SHELF_B': (lambda: shelf(True), 6000, 1100), **{f'TOWER_{k}': ((lambda k: lambda: mesa(k))(k), 1400, 640) for k in range(3)}}
 FARS = {**{n: (lambda f: lambda: f(far=True))(T_[n][0]) for n in T_}, 'SHELF_B': lambda: shelf(True, True), **{f'TOWER_{k}': (lambda k: lambda: mesa(k, True))(k) for k in range(3)}}

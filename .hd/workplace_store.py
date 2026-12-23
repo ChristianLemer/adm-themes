@@ -3,11 +3,11 @@
 from workplace_kit import *
 
 COLS = [NAVY, ACC, GREYD, NAVY, '#8e3b46', PAPER]
-def row(u0, u1, z, h, d, far, v=1.4):  # binders side by side
+def row(u0, u1, z, h, d, far, v=1.4, b=.25):  # binders side by side
     u = u0
     while u < u1-2.6:
         w = 5.8 if far else 2.9; w = min(w, u1-u)
-        if R.random() < .93: binder(u, v, z, w-.2, d, h+R.random()*.5, COLS[R.randrange(6)], far)
+        if R.random() < .93: binder(u, v, z, w-.2, d, h+R.random()*.5, COLS[R.randrange(6)], far, b)
         u += w
 def shelf(b=False, far=False):  # 64 x 10 x 42: filing cabinets under a shelf of binders; b: binders and a plant over cupboards
     R.seed(21+b); n = 4
@@ -20,15 +20,16 @@ def shelf(b=False, far=False):  # 64 x 10 x 42: filing cabinets under a shelf of
     T = 26 if not b else 14; box('smooth', 0, 64, .4, 9.6, T, T+1, TOP, b_(far, .25), jit=.01)
     for u in (0, 31.4, 62.8): box('smooth', u, u+1.2, .4, 9, T+1, 41, ALU, b_(far, .15), jit=.01)
     box('smooth', 0, 64, .4, 9.2, 40.8, 42, ALU, b_(far, .2), jit=.01)
-    if not b: row(1.6, 31, 27, 10.6, 6.4, far); row(33, 48, 27, 10.6, 6.4, far); pot(56, 5, 27, 3.2, 4.6, POT, far); leafy(56, 5, 30.6, 3.9, 9.4, 14, far)
+    if not b: row(1.6, 31, 27, 10.6, 6.4, far, b=0); row(33, 48, 27, 10.6, 6.4, far, b=0); pot(56, 5, 27, 3.2, 4.6, POT, far); leafy(56, 5, 30.6, 3.9, 9.4, 14, far)
     else:
-        box('smooth', 1.2, 62.8, .6, 8.8, 27.4, 28.4, ALU, 0, jit=.01); row(1.6, 31, 15, 10.4, 6.4, far); row(33, 62, 15, 10.4, 6.4, far); row(1.6, 20, 28.4, 10.4, 6.4, far); row(40, 62, 28.4, 10.4, 6.4, far)
+        box('smooth', 1.2, 62.8, .6, 8.8, 27.4, 28.4, ALU, 0, jit=.01); row(1.6, 31, 15, 10.4, 6.4, far, b=0); row(33, 62, 15, 10.4, 6.4, far, b=0); row(1.6, 20, 28.4, 10.4, 6.4, far, b=0); row(40, 62, 28.4, 10.4, 6.4, far, b=0)
         box('smooth', 21.4, 30.4, 1.6, 8, 28.4, 35, KRAFT, b_(far, .2)); pot(36, 4.8, 28.4, 2.4, 3.4, NAVY, far); leafy(36, 4.8, 31, 3, 7.6, 12, far, 9)
+@clear
 def archive(far=False):  # 32 x 6 x 40
     R.seed(6); box('smooth', 0, 32, .2, .9, 0, 40, GREY, 0)
     for u in (0, 30.8): box('smooth', u, u+1.2, .2, 5.8, 0, 40, ALU, b_(far, .2))
     for z in (1, 13.6, 26.2, 38.6): bx(1.2, 30.8, .6, 5.6, z, z+1.2, ALU)
-    for z in (2.2, 14.8, 27.4): row(1.6, 30.6, z, 9.6, 4, far, 1.1)
+    for z in (2.2, 14.8, 27.4): row(1.6, 30.6, z, 9.6, 4, far, 1.1, 0)
 def abox(u, v, z, w, d, h, rz=0, far=False):  # an archive box, its lid, its label
     with at(tr(u, v, z), rot('z', rz)):
         box('smooth', -w/2, w/2, -d/2, d/2, 0, h-1.6, KRAFT, b_(far, .15), jit=.04); box('smooth', -w/2-.3, w/2+.3, -d/2-.3, d/2+.3, h-1.8, h, '#dccab0', b_(far, .2), jit=.03); bx(-w*.24, w*.24, d/2, d/2+.18, h*.16, h*.54, PAPER)

@@ -77,10 +77,14 @@ def bottle(u, v, z, r, h, col, far=False):  # a reagent bottle: its shoulders, c
     n = 7
     lathe('smooth', [(r, 0), (r, h*.66), (r*.5, h*.82), (r*.5, h*.88)], n, (u, v, z), col, jit=.03); cyl('smooth', (u, v, z+h*.94), r*.62, h*.14, n, 0, K)
     if not far and col != WHITE: lathe('smooth', [(r+.07, h*.18), (r+.07, h*.5)], n, (u, v, z), PAPER, jit=0)
-def binder(u, v, z, w, d, h, col, far=False):  # standing, its spine south
-    box('smooth', u, u+w, v, v+d, z, z+h, col, 0 if far else .25, jit=.03)
+def clear(f):  # the archive shelf: the app stands it on the wall's line (the plinth comes 3 out) and raises a pilaster from its u 27.5 on
+    def g(*a, **k):
+        with at(tr(.4, 3.05, 0), np.diag([.835, .8, 1, 1])): f(*a, **k)
+    return g
+def binder(u, v, z, w, d, h, col, far=False, b=.25):  # standing, its spine south
+    box('smooth', u, u+w, v, v+d, z, z+h, col, 0 if far else b, jit=.03)
     bx(u+w*.2, u+w*.8, v+d, v+d+.2, z+h*.52, z+h*.84, PAPER)
-    if not far: bx(u+.25, u+w-.25, v+.4, v+d-.5, z+h-.02, z+h+.14, PAPER); cyl('smooth', (u+w/2, v+d+.1, z+h*.2), w*.2, .4, 8, 0, CHROME, 'v')
+    if not far: bx(u+.25, u+w-.25, v+.4, v+d-.5, z+h-.02, z+h+.14, PAPER); cyl('smooth', (u+w/2, v+d+.1, z+h*.2), w*.2, .4, 8, 0, CHROME, 'v') if b else bx(u+w*.32, u+w*.68, v+d, v+d+.3, z+h*.14, z+h*.25, CHROME)
 def paper(u, v, w, d, z, rz=0, lines=3):
     with at(tr(u, v, z), rot('z', rz)):
         box('smooth', -w/2, w/2, -d/2, d/2, 0, .25, PAPER, 0, jit=.02)
