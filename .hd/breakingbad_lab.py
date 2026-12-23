@@ -57,18 +57,18 @@ def roomcog(far=False):  # 32 x 10 x 24: the department's terminal under its haz
     if far: bx(8, 24, 3, 5, 19.6, 23.6, YELLOW)
     else: box('smooth', 7.4, 24.6, 2.8, 4.8, 19.4, 23.8, K, .3); stripes(8, 24, 20, 23.2, 5.2, 4)
 
-def lord_desk(far=False):  # 88 x 26 x 22, top 17.5: white doors, the bromine tile in its middle
-    T = 17.5; worktop(1, 87, 1, 25, T, far); cupboard(3, 28, T, 22.6, 2, far); cupboard(60, 85, T, 22.6, 2, far)
-    box('smooth', 28, 60, 19.6, 22.2, 2.4, T-1.4, WHITE, 0 if far else .4, jit=.01); bx(30, 58, 20, 21.4, 0, 2.4, IRON)
-    box('smooth', 35, 53, 22, 22.8, 3.8, 15.2, STEEL, 0 if far else .3); tile(44, 9.5, 22.7, 9.6, 'Br', '35', far)
-    box('smooth', 12, 27, 9, 19, T, T+.7, K, 0 if far else .3, jit=0)  # an open laptop, its face to the chair
-    if not far: bx(13.2, 25.8, 10, 15.4, T+.7, T+.95, '#59636a')
-    with at(tr(19.5, 19, T+.7), rot('x', -.28)): box('smooth', -7.5, 7.5, -.4, .4, 0, 3.6, K, 0, jit=0)
+def lord_desk(far=False):  # 88 x 20 x 22 (the app hangs SEAL at v 20), top 17.5: white doors, the bromine tile in its middle
+    T = 17.5; worktop(1, 87, 1, 19.8, T, far); cupboard(3, 28, T, 17.4, 2, far); cupboard(60, 85, T, 17.4, 2, far)
+    box('smooth', 28, 60, 15.8, 17.4, 2.4, T-1.4, WHITE, 0 if far else .4, jit=.01); bx(30, 58, 15, 16.6, 0, 2.4, IRON)
+    box('smooth', 35, 53, 17.2, 18, 3.8, 15.2, STEEL, 0 if far else .3); tile(44, 9.5, 17.9, 9.6, 'Br', '35', far)
+    box('smooth', 12, 27, 5, 15, T, T+.7, K, 0 if far else .3, jit=0)  # an open laptop, its face to the chair
+    if not far: bx(13.2, 25.8, 6, 11.4, T+.7, T+.95, '#59636a')
+    with at(tr(19.5, 15, T+.7), rot('x', -.28)): box('smooth', -7.5, 7.5, -.4, .4, 0, 3.6, K, 0, jit=0)
     # the tray of blue crystal, the scale, the papers, the hat's own corner left clear
     box('smooth', 60, 76, 7, 18, T, T+.7, CHROME, 0 if far else .25)
     for a, b, c, d in ((60, 76, 7, 7.6), (60, 76, 17.4, 18), (60, 60.6, 7.6, 17.4), (75.4, 76, 7.6, 17.4)): bx(a, b, c, d, T+.7, T+1.7, CHROME)
     crystals(68, 12.5, T+.7, 6.4, 3.8, 9 if far else 26)
-    paper(44, 14, 9, 11, T, .06, 0 if far else 5)
+    paper(44, 11.6, 9, 11, T, .06, 0 if far else 5)
     if far: return
     paper(54, 13, 8, 10, T, -.14, 4); beaker(81, 8, T, 1.8, 4); flask(81, 15, T, 5.8)
     cyl('smooth', (35, 8, T+1.8), 1.7, 3.6, 12, .3, WHITE); cyl('smooth', (35, 8, T+3.65), 1.3, .2, 10, 0, '#2a1a10')

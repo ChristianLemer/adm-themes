@@ -39,19 +39,24 @@ def roomcog(far=False):  # 32 x 10 x 24: a low cabinet, the department's shared 
     box('smooth', 11, 21, 3, 7, 9.6, 10.2, ALU, 0); box('smooth', 15, 17, 4, 5, 10.2, 13, ALU, 0)
     box('smooth', 5, 27, 4, 6, 11.4, 23.8, INK, b_(far, .4), jit=0); screen(6, 26, 12.4, 22.8, 6.7, 0, SCRW, .6, INK)
 
-def lord_desk(far=False):  # 88 x 26 x 22, top 17.5: walnut, a leather pad, a laptop, a folder to sign
-    T = 17.5; box('wood', 1, 87, 1, 25, T-1.8, T, WAL, b_(far, .5), jit=.03); bx(1.6, 86.4, 1.6, 24.4, T-2.4, T-1.8, BRASS)
-    for a, b in ((3, 26), (62, 85)): box('wood', a, b, 3, 23, 1, T-2.4, WAL, b_(far, .4), jit=.03); bx(a+1, b-1, 4, 22, 0, 1, INK)
-    box('wood', 26, 62, 20, 21.8, 2, T-2.4, WALD, b_(far, .3), jit=.03)
+def lord_desk(far=False):  # 88 x 20 x 22 (the app hangs SEAL at v 20), top 17.5: walnut, a glass award, a leather pad, a laptop, a folder to sign
+    T = 17.5; box('wood', 1, 87, 1, 19.8, T-1.8, T, WAL, b_(far, .5), jit=.03); bx(1.6, 86.4, 1.6, 19.4, T-2.4, T-1.8, BRASS)
+    for a, b in ((3, 26), (62, 85)): box('wood', a, b, 3, 19, 1, T-2.4, WAL, b_(far, .4), jit=.03); bx(a+1, b-1, 4, 18, 0, 1, INK)
+    box('wood', 26, 62, 16, 17.8, 2, T-2.4, WALD, b_(far, .3), jit=.03)
     for u0, u1 in ((5, 24), (29, 43.4), (44.6, 59), (64, 83)):
-        v = 23 if u0 < 26 or u0 > 60 else 21.8; ring('wood', rect(u0, u1, 3, T-4.2), rect(u0+1, u1-1, 4, T-5.2), v-.2, v+.7, WALD)
+        v = 19 if u0 < 26 or u0 > 60 else 17.8; ring('wood', rect(u0, u1, 3, T-4.2), rect(u0+1, u1-1, 4, T-5.2), v-.2, v+.7, WALD)
     box('leather', 33, 57, 3, 13, T, T+.35, INK, 0, jit=0); paper(45, 8, 8, 9, T+.35, .03, 0 if far else 5)
     box('smooth', 12, 27, 6, 16, T, T+.7, ALU, b_(far, .3), jit=0)
     with at(tr(19.5, 16, T+.7), rot('x', -.28)): box('smooth', -7.5, 7.5, -.4, .4, 0, 3.4, ALU, 0, jit=0)
-    box('smooth', 37, 53, 19, 22, T, T+2.4, BRASS, b_(far, .3)); bx(38, 52, 22, 22.25, T+.5, T+1.9, INK)  # the nameplate, its name left blank
+    award(32.4, 15, T); box('smooth', 38, 54, 16, 19, T, T+2.4, BRASS, b_(far, .3)); bx(39, 53, 19, 19.25, T+.5, T+1.9, INK)  # the nameplate, its name left blank
     phone(66, 8, T, far); binder_flat(77, 13, T, NAVY, far); mug(31, 6, T, '#ffffff', far)
     if far: return
-    pot(82, 20.4, T, 1.7, 2.2); leafy(82, 20.4, T+1.6, 2.2, 2.6, 9)
+    pot(83.4, 5, T, 1.7, 2.2); leafy(83.4, 5, T+1.6, 2.2, 2.6, 9)
+def award(u, v, z):  # a glass award on its plinth, 4 wide, 6 high
+    with at(tr(u, v, z), np.diag([.5, .5, .34, 1]), tr(-6, -1.5, 0)):
+        bx(2.6, 9.4, .3, 2.7, 0, 3, INK); bx(3.6, 8.4, 2.7, 2.85, .9, 2.1, BRASS)
+        with ext(e=.12): prism('smooth', [(3.6, 3), (8.4, 3), (9.6, 13), (6, 18.6), (2.4, 13)], .9, 2.2, 0, '#8fc4ea', .01)
+        prism('smooth', [(6, 14.4), (7.6, 11.6), (6, 8.8), (4.4, 11.6)], 2.2, 2.5, 0, '#ffffff', 0)
 def binder_flat(u, v, z, col, far=False):
     with at(tr(u, v, z), rot('z', .08)): box('smooth', -5, 5, -4, 4, 0, 1.2, col, b_(far, .25), jit=.02); bx(-3, 3, -1.6, 1.4, 1.2, 1.35, PAPER)
 

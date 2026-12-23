@@ -68,9 +68,9 @@ def mailbox(far=False):  # 20 x 19 x 32: the drop safe, its slot, its blue band,
     if far: bx(2.6, 17.4, 16, 16.5, 3.8, 6.8, YELLOW); return
     stripes(2.6, 17.4, 3.8, 6.8, 16.6, 3.6); ring('smooth', rect(4, 16, 8.6, 20.6), rect(4.6, 15.4, 9.2, 20), 15.9, 16.5, STEELD)
     cyl('smooth', (13.2, 16.6, 14.6), 1.3, 1.6, 12, .2, CHROME, 'v'); tube('smooth', [(6.4, 16, 12), (6.4, 17.6, 12), (6.4, 17.6, 17), (6.4, 16, 17)], .4, 6, CHROME, smooth=False)
-def seal(far=False):  # 1..11 x 3 x 20: a shipped batch: a carbon tile on its little post
-    bx(2, 10, .2, 2.8, 0, 1.4, K); bx(5.4, 6.6, .8, 2, 1.4, 9.4, STEEL); box('smooth', 1.4, 10.6, .7, 1.9, 9.4, 18.6, K, 0, jit=0); bx(2, 10, 1.8, 2.3, 10, 18, GREEN)
-    word('C', 6, 2.3, 14, 5.6, w=.24)
+def seal(far=False):  # 1..11 x 3 x 20, its back on the desk's front, the worktop's top at z 11.5: a carbon tile hung from it
+    box('smooth', 1.6, 10.4, .2, 1.3, .4, 9.2, K, 0, jit=0); bx(2.1, 9.9, 1.2, 1.7, .9, 8.7, GREEN); word('C', 6, 1.7, 4.8, 5.2, w=.24)
+    for u in (3.4, 7.8): bx(u, u+.8, -.2, .5, 9, 11, STEEL)
 
 T_ = {'WINDOW': (window, 600, 200), 'GATE': (gate, 1500, 500), 'LEAF': (leaf, 500, 200), 'PILASTER': (pilaster, 700, 200), 'CENSER': (censer, 700, 300), 'HANGING': (duct, 1100, 250),
       'COG_MECH': (cog_mech, 900, 400), 'BANNER': (banner, 1500, 910), 'HONOURS': (honours, 900, 400), 'MAILBOX': (mailbox, 1000, 200), 'SEAL': (seal, 160, 160)}

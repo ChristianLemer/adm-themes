@@ -109,10 +109,10 @@ def mailbox():  # 20 x 19 x 32: a herm, a slot in its pillar for the aporiai
     if fine():
         with at(tr(10, 9.4, 27.6), sc(k), tr(0, 0, -HZ)):
             from pelion_body import laurel; laurel(HZ+2.1, (3.8, 4.1), OLIVE, LEAF, n=8, s=1.05)
-def seal():  # u 1..11, 20 high: a red clay bulla stamped with a ring, on its cord from a little bronze stand
-    bx(2, 10, .2, 2.8, 0, 1.2, MARBLE, b=.25); rod([(6, 1, 1), (6, 1, 17)], .45, BRONZE, 6, 1, smooth=False); rod([(3.4, 1.4, 17), (8.6, 1.4, 17)], .4, BRONZE, 6, 1, smooth=False)
-    rod([(6, 1.8, 17.2), (5.4, 2, 14.6), (6, 2.1, 12.6)], .3, LINEN, 5); disc(6, 1.8, 9, 3.9, 1.4, RED, 'smooth', 16, .5); ring('smooth', circle(6, 9, 2.7, 14), circle(6, 9, 2.1, 14), 2.3, 2.9, '#d0644a'); disc(6, 2.6, 9, .8, .5, '#d0644a', 'smooth', 8, .1)
-    if fine(): leaves([(3.2, 2.6, 4), (6, 3, 3.2), (8.8, 2.6, 4)], 5, 1.1, OLIVE, LEAF)
+def seal():  # u 1..11, its back on the desk's front, the slab's top at z 11.5: a red clay bulla stamped with a ring, on its cord from a bronze peg
+    rod([(6, -.6, 10.1), (6, 2.2, 10.3)], .45, BRONZE, 6, 1, smooth=False)
+    rod([(6, 1.6, 10.8), (5.5, 1.8, 9.4), (6, 1.8, 7.6)], .3, LINEN, 5); disc(6, 1.8, 4.3, 3.9, 1.4, RED, 'smooth', 16, .5); ring('smooth', circle(6, 4.3, 2.7, 14), circle(6, 4.3, 2.1, 14), 2.3, 2.9, '#d0644a'); disc(6, 2.6, 4.3, .8, .5, '#d0644a', 'smooth', 8, .1)
+    if fine(): leaves([(3.6, 2.4, 9.4), (6, 2.9, 8.8), (8.4, 2.4, 9.4)], 5, 1, OLIVE, LEAF)
 
 PIECES = {'WINDOW': (window, 1700, 330), 'GATE': (gate, 2600, 700), 'LEAF': (leaf, 900, 260), 'PILASTER': (pilaster, 800, 130), 'CENSER': (censer, 700, 260), 'HANGING': (hanging, 2200, 420), 'HANGING_B': (lambda: hanging(True), 2200, 420),
           'BANNER': (banner, 1300, 260), 'COG_MECH': (cog_mech, 2500, 700), 'HONOURS': (honours, 2000, 620), 'MAILBOX': (mailbox, 3200, 560), 'SEAL': (seal, 700, 430)}

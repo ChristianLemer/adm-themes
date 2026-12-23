@@ -83,10 +83,10 @@ def mailbox(far=False):  # 20 x 19 x 32: a navy letter box on its foot
     if far: return
     for k in range(3): bx(6, 14-(k % 2)*2, 16.4, 16.55, 14.6+k*2, 15.3+k*2, GREYD)
     cyl('smooth', (10, 16.2, 11), .8, .8, 10, .1, BRASS, 'v')
-def seal(far=False):  # 1..11 x 3 x 20: a glass award on its plinth
-    bx(2.6, 9.4, .3, 2.7, 0, 3, INK); bx(3.6, 8.4, 2.7, 2.85, .9, 2.1, BRASS)
-    with ext(e=.12): prism('smooth', [(3.6, 3), (8.4, 3), (9.6, 13), (6, 18.6), (2.4, 13)], .9, 2.2, 0, '#8fc4ea', .01)
-    prism('smooth', [(6, 14.4), (7.6, 11.6), (6, 8.8), (4.4, 11.6)], 2.2, 2.5, 0, '#ffffff', 0)
+def seal(far=False):  # 1..11 x 3 x 20, its back on the desk's front, the top at z 11.5: a framed certificate hung there
+    bx(1.4, 10.6, 0, 1, .8, 8.8, BRASS); bx(2, 10, 1, 1.15, 1.4, 8.2, '#fbfbf8'); bx(3.2, 8.8, 1.15, 1.25, 6.6, 7.4, INK)
+    for k in range(2): bx(3, 9-k*2, 1.15, 1.25, 5.4-k, 5.7-k, '#9aa3ad')
+    disc(7.8, 1.2, 3, 1, .3, '#b3262e', 'smooth', 6, 0)
 
 T_ = {'WINDOW': (window, 700, 200), 'GATE': (gate, 900, 400), 'LEAF': (leaf, 300, 150), 'PILASTER': (pilaster, 300, 120), 'CENSER': (censer, 700, 300), 'HANGING': (hanging, 1100, 400), 'HANGING_B': (hanging_b, 1100, 420),
       'COG_MECH': (clock, 900, 660), 'BANNER': (banner, 700, 300), 'HONOURS': (honours, 1100, 600), 'MAILBOX': (mailbox, 900, 220), 'SEAL': (seal, 160, 160)}

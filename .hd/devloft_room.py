@@ -69,12 +69,12 @@ def cogitator(far=False):  # 164 x 24 x 98: a rack at each end, between them a p
     for u in (52, 81, 110): box('smooth', u, u+2, 9, 20, .9, 18, BLACK, b_(far, .3), jit=0)
     keyboard(64, 77, 14.6, 19.4, 20, 5 if far else 10, 2 if far else 4, BLACK, '#e8e2d4'); keyboard(88, 101, 14.6, 19.4, 20, 5 if far else 10, 2 if far else 4, BLACK, '#e8e2d4'); mug(82, 17, 20, MUST, far)
     for u in (32, 132): pot(u, 16.6, .9, 4.6, 8, '#c4704e', far); leafy(u, 16.6, 7.4, 6.4, 19, 18, far, int(u))
-def lord_desk(far=False):  # 88 x 26 x 22, top 17.5: a long board on trestles, plants, books, a bowl of parts
-    T = 17.5; box('wood', 1, 87, 1, 25, T-2, T, OAK, b_(far, .5), jit=.04)
+def lord_desk(far=False):  # 88 x 20 x 22 (the app hangs SEAL at v 20), top 17.5: a long board on trestles, plants, books, the rubber duck
+    T = 17.5; box('wood', 1, 87, 1, 19.8, T-2, T, OAK, b_(far, .5), jit=.04)
     for u in (12, 76):
-        for v in (5, 21): tube('wood', [(u-1, v, T-2), (u-6, v, 0)], .9, 5 if far else 7, OAKD, smooth=False); tube('wood', [(u+1, v, T-2), (u+6, v, 0)], .9, 5 if far else 7, OAKD, smooth=False)
-        box('wood', u-4.4, u+4.4, 4.4, 21.6, 6, 7.2, OAKD, b_(far, .2), jit=.03)
-    box('wood', 37, 53, 20, 22.6, T, T+2.2, OAKD, b_(far, .3)); bx(38, 52, 22.6, 22.8, T+.4, T+1.7, CREAM_)
+        for v in (4, 17): tube('wood', [(u-1, v, T-2), (u-6, v, 0)], .9, 5 if far else 7, OAKD, smooth=False); tube('wood', [(u+1, v, T-2), (u+6, v, 0)], .9, 5 if far else 7, OAKD, smooth=False)
+        box('wood', u-4.4, u+4.4, 3.4, 17.6, 6, 7.2, OAKD, b_(far, .2), jit=.03)
+    rubber_duck(27, 14, T, far); box('wood', 37, 53, 16.4, 19, T, T+2.2, OAKD, b_(far, .3)); bx(38, 52, 19, 19.2, T+.4, T+1.7, CREAM_)
     pot(80, 12, T, 2.6, 2.2, '#c4704e', far); leafy(80, 12, T+1.6, 4.4, 2.9, 14, far, 3); mug(33, 8, T, MUST, far)
     for k, (c, w) in enumerate(((GRN, 12), (MUST, 11), ('#a9573f', 10))):
         with at(tr(13, 12, T+k*1.7), rot('z', .1-k*.12)): box('smooth', -w/2, w/2, -4.2, 4.2, 0, 1.6, c, b_(far, .2), jit=.03); bx(-w/2+.3, w/2-.1, -4.3, 4.0, .3, 1.3, PAPER)
@@ -139,10 +139,18 @@ def banner(far=False):  # 24 x 30: a whiteboard leaning on its easel: the front 
         bx(2, 22, .9, 3.1, 6.1, 7, OAKD)
         box('smooth', 1, 23, 1.2, 2.2, 7, 29.6, ALU, b_(far, .3), jit=0); bx(1.8, 22.2, 2.2, 2.5, 7.8, 28.8, '#fbfbf8'); diagram(2.4, 21.6, 8.4, 28.4, 2.55, far)
     tube('smooth', [(12, 0, 26), (12, -1.4, .2)], .5, 5, OAKD, smooth=False)
-def duck(far=False):  # 1..11 x 3 x 20: the rubber duck, on its plinth
-    box('wood', 2.4, 9.6, .2, 3, 0, 6, OAKD, b_(far, .2)); n = 6 if far else 12; bx(4, 8, 3, 3.1, 2, 4, BRASS)
-    lathe('smooth', [(.05, 0), (2.4, .4), (3.3, 2.4), (2.6, 4.6), (1.4, 5.6)], n, (6, 1.6, 6), YELLOW, jit=0); lathe('smooth', [(1, 0), (2.1, 1.4), (2, 3), (.05, 4)], n, (6, 1.6, 11), YELLOW, jit=0); box('smooth', 4.9, 7.1, 3.2, 4.8, 12.6, 13.4, '#e8792e', b_(far, .3))
-    for u in (5.2, 6.8): disc(u, 3.55, 13.9, .28, .2, INK, 'smooth', 6, 0)
+def rubber_duck(u, v, z, far=False):  # 5 wide, 6 high, on the lead's desk, facing whoever comes
+    n = 6 if far else 12
+    with at(tr(u, v, z), np.diag([.68, .68, .68, 1]), tr(-6, -1.6, -6)):
+        lathe('smooth', [(.05, 0), (2.4, .4), (3.3, 2.4), (2.6, 4.6), (1.4, 5.6)], n, (6, 1.6, 6), YELLOW, jit=0); lathe('smooth', [(1, 0), (2.1, 1.4), (2, 3), (.05, 4)], n, (6, 1.6, 11), YELLOW, jit=0); box('smooth', 4.9, 7.1, 3.2, 4.8, 12.6, 13.4, '#e8792e', b_(far, .3))
+        for u_ in (5.2, 6.8): disc(u_, 3.55, 13.9, .28, .2, INK, 'smooth', 6, 0)
+def headphones(far=False):  # 1..11 x 3 x 20, its back on the desk's front edge, the top at z 11.5: a headset on its hook
+    bx(4.8, 7.2, -.2, .5, 7.8, 11.2, BLACK); bx(5.4, 6.6, .5, 2.9, 7.8, 8.5, BLACK); m = 4 if far else 12
+    tube('smooth', [(6-3.9*math.cos(math.pi*k/m), 1.6, 4.4+4.4*math.sin(math.pi*k/m)) for k in range(m+1)], .45, 3 if far else 5, INK, smooth=False)
+    if far:
+        for s in (-1, 1): cyl('smooth', (6+s*3.7, 1.6, 3.6), 2, 1.7, 8, 0, MUST, 'u')
+        return
+    for s in (-1, 1): cyl('smooth', (6+s*3.5, 1.6, 3.6), 2, 1.3, 10, .2, MUST, 'u'); cyl('smooth', (6+s*4.4, 1.6, 3.6), 1.7, .7, 10, 0, INK, 'u')
 
 BK = ['#a9573f', GRN, MUST, '#39506e', CREAM_, '#7a4a30', '#5f8f96']
 def books_row(u0, u1, z, far, h0=8, h1=11, seed=0):
@@ -202,7 +210,7 @@ OFFICE = {'roomcog': (w(O, O.roomcog, GREY=PLY, ALU=CREAM_), 900, 300), 'HONOURS
           'PAPER_STACK': (w(S_, S_.paper_stack), 500, 160), 'LOOSE_A': (w(S_, S_.loose_a), 90, 30), 'LOOSE_B': (w(S_, S_.loose_b), 110, 30), 'SHELF_ARCHIVE': (w(S_, S_.archive, GREYD='#a9573f'), 2200, 500),
           'BRAZIER': (w(S_, S_.brazier, BRASS=OAKD), 900, 440), 'RECAFF': (w(S_, S_.recaff, GREY=PLY, ALU=CREAM_, INK='#a63f2e'), 1400, 540), 'BENCH': (w(S_, S_.bench, NAVYL=MUST, ALU=BLACK), 400, 160), 'TABLE': (w(S_, S_.table, ALU=BLACK), 2600, 860)}
 T_ = {'desk': (desk, 3300, 1100), 'lectern': (lambda far=False: desk(True, far), 2900, 900), 'console': (console, 900, 300), 'COGITATOR': (cogitator, 9000, 3000), 'LORD_DESK': (lord_desk, 2600, 900), 'THRONE': (armchair, 2600, 760),
-      'WINDOW': (window, 1400, 300), 'GATE': (gate, 900, 400), 'LEAF': (leaf, 300, 150), 'PILASTER': (pilaster, 740, 160), 'HANGING': (bike, 2200, 1000), 'COG_MECH': (neon, 1200, 860), 'BANNER': (banner, 700, 300), 'SEAL': (duck, 540, 300),
+      'WINDOW': (window, 1400, 300), 'GATE': (gate, 900, 400), 'LEAF': (leaf, 300, 150), 'PILASTER': (pilaster, 740, 160), 'HANGING': (bike, 2200, 1000), 'COG_MECH': (neon, 1200, 860), 'BANNER': (banner, 700, 300), 'SEAL': (headphones, 540, 300),
       'SHELF': (shelf, 4000, 1300), 'SHELF_B': (lambda far=False: shelf(True, far), 4000, 1300), 'CRATE': (beanbag, 1400, 420), 'SCROLL_PILE': (reads, 600, 140), **{f'TOWER_{k}': ((lambda k: lambda far=False: hill(k, far))(k), 2600, 640) for k in range(3)}, **OFFICE}
 PIECES = T_
 FARS = {n: (lambda f: lambda: f(far=True))(t[0]) for n, t in T_.items()}
