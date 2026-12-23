@@ -133,10 +133,12 @@ def neon(far=False):  # 36 x 3 x 36 behind the lead, clear of the chair: braces 
     with ext(e=.9):
         for k in (-1, 1): tube('smooth', [(20+k*x, 2.8, z+1.8) for x, z in ((4, 28), (7, 27), (7.2, 21), (10.4, 18), (7.2, 15), (7, 9), (4, 8))], .75, s, '#ffb347', 4)
         for z in (16.2, 23.4): lathe('smooth', [(.05, -1.1), (1.1, 0), (.05, 1.1)], 8, (20, 2.8, z), '#7ff0c0')
-def banner(far=False):  # 24 x 30: a whiteboard on its legs
-    for u in (3, 20): tube('smooth', [(u+.5, 1.6, 26), (u-.4, 3.8, .2)], .5, 5 if far else 7, OAKD, smooth=False)
-    tube('smooth', [(12, 1, 26), (12, -1.4, .3)], .5, 5, OAKD, smooth=False)
-    box('smooth', 1, 23, 1.2, 2.2, 7, 29.6, ALU, b_(far, .3), jit=0); bx(1.8, 22.2, 2.2, 2.5, 7.8, 28.8, '#fbfbf8'); diagram(2.4, 21.6, 8.4, 28.4, 2.55, far)
+def banner(far=False):  # 24 x 30: a whiteboard leaning on its easel: the front legs behind the board, along it, the third behind
+    with at(tr(0, 2.4, 0), rot('x', -.11)):
+        for u in (3, 20): tube('smooth', [(u+.5, .6, 28), (u-.4, .6, .3)], .5, 5 if far else 7, OAKD, smooth=False)
+        bx(2, 22, .9, 3.1, 6.1, 7, OAKD)
+        box('smooth', 1, 23, 1.2, 2.2, 7, 29.6, ALU, b_(far, .3), jit=0); bx(1.8, 22.2, 2.2, 2.5, 7.8, 28.8, '#fbfbf8'); diagram(2.4, 21.6, 8.4, 28.4, 2.55, far)
+    tube('smooth', [(12, 0, 26), (12, -1.4, .2)], .5, 5, OAKD, smooth=False)
 def duck(far=False):  # 1..11 x 3 x 20: the rubber duck, on its plinth
     box('wood', 2.4, 9.6, .2, 3, 0, 6, OAKD, b_(far, .2)); n = 6 if far else 12; bx(4, 8, 3, 3.1, 2, 4, BRASS)
     lathe('smooth', [(.05, 0), (2.4, .4), (3.3, 2.4), (2.6, 4.6), (1.4, 5.6)], n, (6, 1.6, 6), YELLOW, jit=0); lathe('smooth', [(1, 0), (2.1, 1.4), (2, 3), (.05, 4)], n, (6, 1.6, 11), YELLOW, jit=0); box('smooth', 4.9, 7.1, 3.2, 4.8, 12.6, 13.4, '#e8792e', b_(far, .3))

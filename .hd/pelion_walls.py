@@ -64,7 +64,8 @@ def hanging(b=False):  # 26 x 100
     for u in (1, 25): turn([(.9, 0), (1.5, .6), (.1, 1.6)], (u, 2, 97.4), GILT, 8, ax='u') if u > 9 else turn([(.1, -1.6), (1.5, -.6), (.9, 0)], (u, 2, 97.4), GILT, 8, ax='u')
     woven(20, 6, 97, 3, A, [(9, 17, B), (18, 19, LINEN), (28, 29, LINEN), (72, 73, LINEN), (82, 83, LINEN), (84, 92, B)], .6 if b else 0)
     v = 2.2; meander(4, 22, 86, 4, v, LINEN); meander(4, 22, 11, 4, v, LINEN); waves(4, 22, 20.6, 5.6, v, LINEN); waves(4, 22, 74.6, 5.6, v, LINEN); rosette(13, 50, v, 7); rosette(13, 36.4, v, 3); rosette(13, 63.6, v, 3)
-def banner():  # 24 x 30
+def banner():  # 24 x 30: a woven hanging between two bronze posts
+    for u in (.9, 23.1): rod([(u, 1.6, .8), (u, 1.6, 28.6)], .5, BRONZE, 6, 1, 'metal', False); bx(u-1.1, u+1.1, -1.2, 4.4, 0, 1, MARBLE)
     rod([(.6, 1.6, 28.6), (23.4, 1.6, 28.6)], .8, '#d8a050', 8, 1, 'metal', False); woven(20, 5, 28.4, 2, RED, [(20, 27, LINEN), (6, 8, BLUE)]); v = 2.2
     meander(3, 21, 21, 4.6, v, BLUE); rosette(12, 14.6, v, 4); waves(3, 21, 8.4, 3, v, LINEN)
 def cog_mech():  # 36 x 3 x 36 behind the master, clear of the rock: a bronze medallion on its marble foot, the centaur walking in a laurel wreath

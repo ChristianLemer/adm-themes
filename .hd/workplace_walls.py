@@ -62,11 +62,12 @@ def clock(far=False):  # 36 x 3 x 36 behind the manager, clear of the chair: a b
         for a, l, w in ((-1.05, 7.4, .55), (1.05, 10.4, .4)):
             with at(tr(20, 2.7, 18), rot('y', a)): bx(-w, w, 0, .3, -1.6, l, INK)
         disc(20, 3, 18, 1, .4, ACC, 'smooth', 10, 0)
-def banner(far=False):  # 24 x 30: a flip chart on its legs
-    for u in (3, 20): tube('smooth', [(u+.5, 1.6, 26), (u-.4, 3.8, .2)], .5, 5 if far else 7, GREYD, smooth=False)
-    tube('smooth', [(12, 1, 26), (12, -1.4, .3)], .5, 5, GREYD, smooth=False)
-    box('smooth', 1.4, 22.6, 1.2, 2.2, 8, 29.6, ALU, b_(far, .3), jit=0); bx(2.4, 21.6, 2.2, 2.5, 8.8, 27.8, PAPER); box('smooth', 5, 19, 2, 3, 27.6, 29.2, GREYD, b_(far, .2)); bx(3, 21, 2.4, 3.8, 7.4, 8.2, ALU)
-    bx(4.4, 13, 2.5, 2.7, 24.4, 25.6, NAVY); bars(5, 11, (4, 6.4, 5.4, 9.6), 2.6, 1.4, 2.6, (SKY, SKY, NAVYL, ACC))
+def banner(far=False):  # 24 x 30: a flip chart leaning on its easel: the front legs behind the board, along it, the third behind
+    with at(tr(0, 2.4, 0), rot('x', -.11)):
+        for u in (3, 20): tube('smooth', [(u+.5, .6, 28), (u-.4, .6, .3)], .5, 5 if far else 7, GREYD, smooth=False)
+        box('smooth', 1.4, 22.6, 1.2, 2.2, 8, 29.6, ALU, b_(far, .3), jit=0); bx(2.4, 21.6, 2.2, 2.5, 8.8, 27.8, PAPER); box('smooth', 5, 19, 2, 3, 27.6, 29.2, GREYD, b_(far, .2)); bx(3, 21, 2.2, 3.2, 7.4, 8.2, ALU)
+        bx(4.4, 13, 2.5, 2.7, 24.4, 25.6, NAVY); bars(5, 11, (4, 6.4, 5.4, 9.6), 2.6, 1.4, 2.6, (SKY, SKY, NAVYL, ACC))
+    tube('smooth', [(12, 0, 26), (12, -1.4, .2)], .5, 5, GREYD, smooth=False)
 def honours(far=False):  # 72 x 96: the board of the month; its title and four fields left plain, the app writes on them
     box('smooth', 1, 71, .3, 2.6, 3, 93, GREYD, b_(far, .8), jit=0); bx(3, 69, 2.6, 2.9, 5, 91, '#f4f6f8'); bx(6, 68, 2.9, 3.4, 77.6, 89, NAVY)
     n = 8 if far else 18
