@@ -391,7 +391,7 @@
     "petitionLabel": "{name}, review: {want}",
     "adeptOf": "{kind} · pairing with {owner}",
     "overflow": "+{n} working from home",
-    "empty": "Nobody in yet",
+    "empty": "404: nobody in yet",
     "summonedBy": "Pairs with",
     "summoned": "Helped by",
     "lineage": "Team today",
@@ -444,6 +444,7 @@
   "notes": [
     "Dev Loft, the relaxed theme of the Workplace world: the same team in a converted workshop. Brick, oak boards, black steel, plants; T-shirts and trainers, a lead with no suit in an armchair, hills and firs outside. No company's name, logo or likeness.",
     "It is a whole theme and not a style of Head Office (base): a style cannot bring its own 2.5D people. The sheets it does not redraw are copies of Head Office's (generators/devloft/room.mjs).",
-    "rank: a T-shirt for all; an open hoodie from the standard rank; headphones for the high one. The badge's lanyard wears the department's sash."
+    "rank: a T-shirt for all; an open hoodie from the standard rank; headphones for the high one. The badge's lanyard wears the department's sash.",
+    "In 3D HD, winks for whoever looks: 42 on the lead's whiteboard, a cheat code on the wall ones, 418 on the coffee machine, 127.0.0.1 and a twenty-sided die on the lead's desk beside the rubber duck. Common developers' jokes only: no brand, no character."
   ]
 }
