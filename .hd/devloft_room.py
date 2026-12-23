@@ -90,8 +90,9 @@ def cogitator(far=False):  # 164 x 24 x 98: a rack at each end, between them a p
     for u in (32, 132): pot(u, 16.6, .9, 4.6, 8, '#c4704e', far); leafy(u, 16.6, 7.4, 6.4, 19, 18, far, int(u))
 def lord_desk(far=False):  # 88 x 20 x 22 (the app hangs SEAL at v 20), top 17.5: a long board on trestles, plants, books, the rubber duck
     T = 17.5; box('wood', 1, 87, 1, 19.8, T-2, T, OAK, b_(far, .5), jit=.04)
-    for u in (14.8, 66.8): box('wood', u, u+6.4, 6, 19.4, 11, T-2, OAK, 0, jit=.03)  # two flat drawers, their fronts SEAL's
-    for u in (8, 80):
+    for u, v, a, c in ((22, 17.4, .15, NOTES[4]), (68.4, 15.2, -.1, NOTES[0]), (70.6, 17.2, .22, NOTES[2])):  # notes lying near the edge, over the ones that hang (SEAL)
+        with at(tr(u, v, T), rot('z', a)): bx(-1.4, 1.4, -1.4, 1.4, .02, .1+(u > 70)*.08, c); [bx(-.9, .8-.5*k, -.7+k*.7, -.55+k*.7, .1, .22, INK) for k in range(0 if far else 2)]
+    for u in (12, 76):
         for v in (4, 17): tube('wood', [(u-1, v, T-2), (u-6, v, 0)], .9, 5 if far else 7, OAKD, smooth=False); tube('wood', [(u+1, v, T-2), (u+6, v, 0)], .9, 5 if far else 7, OAKD, smooth=False)
         box('wood', u-4.4, u+4.4, 3.4, 17.6, 6, 7.2, OAKD, b_(far, .2), jit=.03)
     rubber_duck(27, 14, T, far); box('wood', 37, 53, 16.4, 19, T, T+2.2, OAKD, b_(far, .3)); bx(38, 52, 19, 19.2, T+.3, T+1.9, CREAM_)
@@ -165,8 +166,14 @@ def rubber_duck(u, v, z, far=False):  # 5 wide, 6 high, on the lead's desk, faci
     with at(tr(u, v, z), np.diag([.68, .68, .68, 1]), tr(-6, -1.6, -6)):
         lathe('smooth', [(.05, 0), (2.4, .4), (3.3, 2.4), (2.6, 4.6), (1.4, 5.6)], n, (6, 1.6, 6), YELLOW, jit=0); lathe('smooth', [(1, 0), (2.1, 1.4), (2, 3), (.05, 4)], n, (6, 1.6, 11), YELLOW, jit=0); box('smooth', 4.9, 7.1, 3.2, 4.8, 12.6, 13.4, '#e8792e', b_(far, .3))
         for u_ in (5.2, 6.8): disc(u_, 3.55, 13.9, .28, .2, INK, 'smooth', 6, 0)
-def drawer(far=False):  # 1..11 x 3 x 20, its back on the desk's front, the top's top at z 11.5: a flat drawer's front (its body is lord_desk's)
-    box('wood', 2.4, 9.6, -.5, .3, 4.8, 9.3, OAKD, b_(far, .25), jit=.03); box('smooth', 4.8, 7.2, .3, .9, 7.2, 7.8, BLACK, b_(far, .15), jit=0)
+def sticky(w, h, col, curl=.8, lines=2, far=False):  # a sticky note hanging from the origin, its glued strip on a south face, its foot curling out
+    n = 2 if far else 5; P = [(-h*k/n, .08+curl*(k/n)**2.2) for k in range(n+1)]; V = [(x, -v, z) for z, v in P for x in (-w/2, w/2)]; F = []
+    for k in range(n): q = (2*k+2, 2*k+3, 2*k+1, 2*k); F += [q, q[::-1]]
+    add('smooth', V, F, [(V[i][0]*TILE, V[i][2]*TILE) for t in F for i in t], col, .02)
+    for k in range(0 if far else lines): z = -h*(.32+.2*k); v = .12+curl*(-z/h)**2.2; bx(-w*.34, w*(.3-.2*k), v, v+.05, z, z+.16, INK)
+def stickies(far=False):  # 1..11 x 3 x 20, its back on the desk's front edge (z 9.5..11.5): notes stuck on it, hanging
+    for u, z, a, w, h, c, q in ((3.6, 11.2, .07, 2.7, 2.9, NOTES[0], .7), (7, 10.9, -.12, 2.7, 3.1, NOTES[2], 1.2)):
+        with at(tr(u, -.2, z), rot('y', a)): sticky(w, h, c, q, 2, far)
 
 BK = ['#a9573f', GRN, MUST, '#39506e', CREAM_, '#7a4a30', '#5f8f96']
 def books_row(u0, u1, z, far, h0=8, h1=11, seed=0):
@@ -228,7 +235,7 @@ OFFICE = {'HONOURS': (w(W_, W_.honours, GREYD=OAKD, NAVY='#2f3a34', NAVYL=GRN), 
           'PAPER_STACK': (w(S_, S_.paper_stack), 500, 160), 'LOOSE_A': (w(S_, S_.loose_a), 90, 30), 'LOOSE_B': (w(S_, S_.loose_b), 110, 30), 'SHELF_ARCHIVE': (w(S_, S_.archive, GREYD='#a9573f'), 2200, 500),
           'BRAZIER': (w(S_, S_.brazier, BRASS=OAKD), 900, 440), 'RECAFF': (coffee, 1600, 650), 'BENCH': (w(S_, S_.bench, NAVYL=MUST, ALU=BLACK), 400, 160), 'TABLE': (w(S_, S_.table, ALU=BLACK), 2600, 860)}
 T_ = {'desk': (desk, 3300, 1100), 'lectern': (lambda far=False: desk(True, far), 2900, 900), 'console': (console, 900, 300), 'roomcog': (roomcog, 1100, 300), 'COGITATOR': (cogitator, 9000, 3000), 'LORD_DESK': (lord_desk, 2800, 900), 'THRONE': (armchair, 2600, 760),
-      'WINDOW': (window, 1400, 300), 'GATE': (gate, 900, 400), 'LEAF': (leaf, 300, 150), 'PILASTER': (pilaster, 740, 160), 'HANGING': (bike, 2300, 1400), 'COG_MECH': (neon, 1200, 860), 'BANNER': (banner, 800, 400), 'SEAL': (drawer, 540, 300),
+      'WINDOW': (window, 1400, 300), 'GATE': (gate, 900, 400), 'LEAF': (leaf, 300, 150), 'PILASTER': (pilaster, 740, 160), 'HANGING': (bike, 2300, 1400), 'COG_MECH': (neon, 1200, 860), 'BANNER': (banner, 800, 400), 'SEAL': (stickies, 540, 300),
       'SHELF': (shelf, 4000, 1300), 'SHELF_B': (lambda far=False: shelf(True, far), 4000, 1300), 'CRATE': (beanbag, 1400, 420), 'SCROLL_PILE': (reads, 600, 140), **{f'TOWER_{k}': ((lambda k: lambda far=False: hill(k, far))(k), 2600, 640) for k in range(3)}, **OFFICE}
 PIECES = T_
 FARS = {n: (lambda f: lambda: f(far=True))(t[0]) for n, t in T_.items()}
