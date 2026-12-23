@@ -1,0 +1,273 @@
+{
+ "format": 1,
+ "stone": "#ffffff",
+ "rust": 0,
+ "plate": 0,
+ "flame": "#ffd894",
+ "notes": "Dev Loft: brick walls, oak boards, steel-framed windows on wooded hills, warm bulbs.",
+ "night": {
+  "top": "#070d18",
+  "low": "#2a3f4c",
+  "fog": "#1f3038",
+  "sun": [
+   0.62,
+   0.74,
+   1
+  ],
+  "power": 0.9,
+  "dir": [
+   -0.42,
+   0.8,
+   0.44
+  ],
+  "sky": "#7c7468",
+  "ground": "#3a2c22",
+  "amb": 1.2,
+  "env": 0.7,
+  "expo": 1.25,
+  "cloud": 0.3,
+  "stars": 2
+ },
+ "day": {
+  "top": "#4f9ad2",
+  "low": "#d6e8ee",
+  "fog": "#a9c9d2",
+  "sun": [
+   1,
+   0.93,
+   0.8
+  ],
+  "power": 2.5,
+  "dir": [
+   0.45,
+   0.8,
+   0.35
+  ],
+  "sky": "#e6e4da",
+  "ground": "#a08468",
+  "amb": 1.25,
+  "env": 0.8,
+  "expo": 0.95,
+  "cloud": 0.6
+ },
+ "light": {
+  "fire": "#ffcf8a",
+  "ember": "#ffb760",
+  "green": "#bfe6dc",
+  "flow": "#c98a3a"
+ },
+ "carpet": [
+  "#8f5a44",
+  "#6f4434"
+ ],
+ "wash": "rgba(120,70,30,.05)",
+ "mark": "rgba(255,240,214,.2)",
+ "room": "rgba(120,84,50,.3)",
+ "beam": [
+  1.15,
+  1.02,
+  0.82
+ ],
+ "hall": {
+  "stone": "#cf8468",
+  "pale": "#c89f6c",
+  "dark": "#5a4534",
+  "iron": "#34383e",
+  "brass": "#4a4e55",
+  "wall": {
+   "layer": "block",
+   "tile": 44
+  },
+  "trim": {
+   "layer": "wood"
+  },
+  "floor": {
+   "hex": "#cda676",
+   "layer": "wood",
+   "tile": 90
+  },
+  "seams": [],
+  "dado": {
+   "h": 10,
+   "hex": "#4a3a2e",
+   "layer": "wood",
+   "tile": 120,
+   "cap": "#6f5640"
+  },
+  "pipes": true,
+  "pilasters": true,
+  "pattern": {
+   "kind": "planks",
+   "size": 11,
+   "hex": "#8a6540",
+   "to": "#8a6540",
+   "wide": 0.5,
+   "alpha": 0.5
+  },
+  "channel": [
+   "#8a6540",
+   "#6f5030",
+   "#6f5030"
+  ],
+  "plate": "#5a4534",
+  "fringe": false,
+  "ring": "none",
+  "motif": "none",
+  "font": "sans",
+  "rail": "bars",
+  "city": "towers",
+  "mass": true,
+  "window": {
+   "kind": "sky",
+   "shape": "rect",
+   "w": 30,
+   "y0": 14,
+   "y1": 92,
+   "low": "#e2eef0",
+   "top": "#86bbe0",
+   "light": 0.8
+  }
+ },
+ "lights": {
+  "desk": [
+   [
+    20,
+    30,
+    10,
+    "green",
+    0.4,
+    0
+   ]
+  ],
+  "lectern": [
+   [
+    19,
+    30,
+    10,
+    "green",
+    0.4,
+    0
+   ]
+  ],
+  "console": [
+   [
+    14,
+    16,
+    12,
+    "green",
+    0.35,
+    0
+   ]
+  ],
+  "roomcog": [
+   [
+    16,
+    18,
+    12,
+    "green",
+    0.45,
+    0
+   ]
+  ],
+  "CANDLES": [
+   [
+    16,
+    15,
+    12,
+    "fire",
+    1.4,
+    0
+   ]
+  ],
+  "BRAZIER": [
+   [
+    9,
+    21,
+    8,
+    "fire",
+    1.9,
+    0
+   ]
+  ],
+  "RECAFF": [
+   [
+    11,
+    30,
+    18,
+    "green",
+    0.3,
+    0
+   ]
+  ],
+  "CENSER": [
+   [
+    5,
+    5,
+    9,
+    "fire",
+    1.1,
+    0
+   ]
+  ],
+  "TABLE": [],
+  "LORD_DESK": [],
+  "COGITATOR": [
+   [
+    82,
+    60,
+    26,
+    "green",
+    1.0,
+    0
+   ],
+   [
+    14,
+    45,
+    28,
+    "green",
+    0.5,
+    0
+   ],
+   [
+    150,
+    45,
+    28,
+    "green",
+    0.5,
+    0
+   ]
+  ],
+  "WINDOW": [],
+  "MAGOS": [],
+  "watch": [
+   [
+    -7,
+    17,
+    8,
+    "fire",
+    1.4,
+    0
+   ]
+  ],
+  "COG_MECH": [
+   [
+    20,
+    18,
+    8,
+    "ember",
+    1.0,
+    0
+   ]
+  ],
+  "GATE": [
+   [
+    32,
+    53,
+    16,
+    "fire",
+    0.8,
+    0
+   ]
+  ]
+ }
+}

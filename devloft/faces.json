@@ -1,0 +1,640 @@
+{
+  "frames": {
+    "DESK top": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 10
+      }
+    },
+    "LECTERN top": {
+      "frame": {
+        "x": 65,
+        "y": 0,
+        "w": 44,
+        "h": 9
+      }
+    }
+  },
+  "meta": {
+    "app": "face sheets (ui/faces.js)",
+    "image": "faces.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 109,
+      "h": 10
+    },
+    "palette": "key.gpl",
+    "anchors": {},
+    "objects": {
+      "DESK": {
+        "front": [
+          0,
+          18,
+          64,
+          24
+        ],
+        "d": 24,
+        "details": [
+          {
+            "name": "monitor",
+            "rect": [
+              16,
+              4,
+              16,
+              14
+            ],
+            "kind": "bill",
+            "v": 6
+          },
+          {
+            "name": "upright",
+            "rect": [
+              35,
+              1,
+              10,
+              17
+            ],
+            "kind": "bill",
+            "v": 6
+          },
+          {
+            "name": "mug",
+            "rect": [
+              6,
+              13,
+              6,
+              5
+            ],
+            "kind": "bill",
+            "v": 14
+          },
+          {
+            "name": "plant",
+            "rect": [
+              50,
+              5,
+              9,
+              13
+            ],
+            "kind": "bill",
+            "v": 8
+          }
+        ]
+      },
+      "LECTERN": {
+        "front": [
+          0,
+          18,
+          44,
+          24
+        ],
+        "d": 20,
+        "details": [
+          {
+            "name": "monitor",
+            "rect": [
+              4,
+              4,
+              16,
+              14
+            ],
+            "kind": "bill",
+            "v": 6
+          },
+          {
+            "name": "mug",
+            "rect": [
+              23,
+              13,
+              6,
+              5
+            ],
+            "kind": "bill",
+            "v": 12
+          },
+          {
+            "name": "plant",
+            "rect": [
+              32,
+              5,
+              9,
+              13
+            ],
+            "kind": "bill",
+            "v": 8
+          }
+        ]
+      },
+      "CONSOLE": {
+        "front": [
+          1,
+          13,
+          26,
+          7
+        ],
+        "d": 10,
+        "details": [
+          {
+            "name": "laptop",
+            "rect": [
+              3,
+              1,
+              21,
+              13
+            ],
+            "kind": "bill",
+            "v": 4
+          }
+        ]
+      },
+      "SHELF": {
+        "front": [
+          0,
+          0,
+          64,
+          42
+        ],
+        "d": 10
+      },
+      "SHELF_B": {
+        "front": [
+          0,
+          0,
+          64,
+          42
+        ],
+        "d": 10
+      },
+      "COGITATOR": {
+        "front": [
+          0,
+          88,
+          164,
+          12
+        ],
+        "d": 30,
+        "details": [
+          {
+            "name": "cable L",
+            "rect": [
+              41,
+              0,
+              7,
+              20
+            ],
+            "kind": "box",
+            "v": 8,
+            "d": 6
+          },
+          {
+            "name": "cable R",
+            "rect": [
+              116,
+              0,
+              7,
+              20
+            ],
+            "kind": "box",
+            "v": 8,
+            "d": 6
+          },
+          {
+            "name": "wall",
+            "rect": [
+              28,
+              20,
+              108,
+              68
+            ],
+            "kind": "box",
+            "v": 6,
+            "d": 18
+          },
+          {
+            "name": "rack L",
+            "rect": [
+              4,
+              6,
+              28,
+              82
+            ],
+            "kind": "box",
+            "v": 4,
+            "d": 22
+          },
+          {
+            "name": "rack R",
+            "rect": [
+              130,
+              6,
+              28,
+              82
+            ],
+            "kind": "box",
+            "v": 4,
+            "d": 22
+          }
+        ]
+      },
+      "CRATE": {
+        "details": [
+          {
+            "name": "beanbag",
+            "rect": [
+              0,
+              0,
+              28,
+              24
+            ],
+            "kind": "bill",
+            "v": 10
+          }
+        ]
+      },
+      "TABLE": {
+        "details": [
+          {
+            "name": "board",
+            "rect": [
+              0,
+              0,
+              92,
+              5
+            ],
+            "kind": "box",
+            "v": 0,
+            "d": 20
+          },
+          {
+            "name": "leg 1",
+            "rect": [
+              6,
+              5,
+              4,
+              11
+            ],
+            "kind": "box",
+            "v": 2,
+            "d": 4
+          },
+          {
+            "name": "leg 2",
+            "rect": [
+              82,
+              5,
+              4,
+              11
+            ],
+            "kind": "box",
+            "v": 2,
+            "d": 4
+          }
+        ]
+      },
+      "BENCH": {
+        "details": [
+          {
+            "name": "seat",
+            "rect": [
+              0,
+              0,
+              92,
+              4
+            ],
+            "kind": "box",
+            "v": 0,
+            "d": 10
+          },
+          {
+            "name": "leg 1",
+            "rect": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "kind": "box",
+            "v": 2,
+            "d": 4
+          },
+          {
+            "name": "leg 2",
+            "rect": [
+              84,
+              4,
+              4,
+              4
+            ],
+            "kind": "box",
+            "v": 2,
+            "d": 4
+          }
+        ]
+      },
+      "RECAFF": {
+        "front": [
+          0,
+          17,
+          32,
+          19
+        ],
+        "d": 14,
+        "details": [
+          {
+            "name": "machine",
+            "rect": [
+              3,
+              0,
+              18,
+              18
+            ],
+            "kind": "box",
+            "v": 1,
+            "d": 9
+          },
+          {
+            "name": "cups",
+            "rect": [
+              23,
+              9,
+              6,
+              9
+            ],
+            "kind": "bill",
+            "v": 7
+          }
+        ]
+      },
+      "LORD_DESK": {
+        "front": [
+          0,
+          0,
+          88,
+          26
+        ],
+        "d": 20
+      },
+      "THRONE": {
+        "front": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "d": 24
+      },
+      "COG_MECH": {
+        "details": [
+          {
+            "name": "clock",
+            "rect": [
+              2,
+              0,
+              36,
+              36
+            ],
+            "kind": "disc",
+            "v": 0,
+            "t": 2,
+            "round": true
+          }
+        ]
+      },
+      "SEAL": {
+        "details": [
+          {
+            "name": "tag",
+            "rect": [
+              0,
+              0,
+              12,
+              20
+            ],
+            "kind": "disc",
+            "v": 0,
+            "t": 1
+          }
+        ]
+      },
+      "GAUGE": {
+        "details": [
+          {
+            "name": "dial",
+            "rect": [
+              0,
+              0,
+              12,
+              12
+            ],
+            "kind": "disc",
+            "v": 0,
+            "t": 2,
+            "round": true
+          }
+        ]
+      },
+      "CENSER": {
+        "details": [
+          {
+            "name": "lamp",
+            "rect": [
+              0,
+              0,
+              10,
+              20
+            ],
+            "kind": "bill",
+            "v": 4
+          }
+        ]
+      },
+      "CANDLES": {
+        "details": [
+          {
+            "name": "all",
+            "rect": [
+              0,
+              0,
+              24,
+              18
+            ],
+            "kind": "bill",
+            "v": 6
+          }
+        ]
+      },
+      "BRAZIER": {
+        "details": [
+          {
+            "name": "lamp",
+            "rect": [
+              4,
+              0,
+              12,
+              26
+            ],
+            "kind": "bill",
+            "v": 8
+          }
+        ]
+      },
+      "GATE": {
+        "details": [
+          {
+            "name": "frame",
+            "rect": [
+              12,
+              6,
+              40,
+              50
+            ],
+            "kind": "box",
+            "v": 8,
+            "d": 8
+          },
+          {
+            "name": "leaves",
+            "rect": [
+              16,
+              10,
+              32,
+              44
+            ],
+            "kind": "box",
+            "v": 14,
+            "d": 2
+          },
+          {
+            "name": "sign",
+            "rect": [
+              14,
+              0,
+              36,
+              7
+            ],
+            "kind": "box",
+            "v": 14,
+            "d": 2
+          },
+          {
+            "name": "step",
+            "rect": [
+              0,
+              56,
+              64,
+              4
+            ],
+            "kind": "box",
+            "v": 0,
+            "d": 30
+          }
+        ]
+      },
+      "BOOKS": {
+        "details": [
+          {
+            "name": "binder 1",
+            "rect": [
+              0,
+              0,
+              6,
+              18
+            ],
+            "kind": "box",
+            "v": 2,
+            "d": 12
+          },
+          {
+            "name": "binder 2",
+            "rect": [
+              6,
+              0,
+              6,
+              18
+            ],
+            "kind": "box",
+            "v": 2,
+            "d": 12
+          },
+          {
+            "name": "binder 3",
+            "rect": [
+              12,
+              0,
+              7,
+              18
+            ],
+            "kind": "box",
+            "v": 2,
+            "d": 12
+          }
+        ]
+      },
+      "PAPER_STACK": {
+        "details": [
+          {
+            "name": "stack",
+            "rect": [
+              0,
+              0,
+              16,
+              24
+            ],
+            "kind": "box",
+            "v": 0,
+            "d": 12
+          }
+        ]
+      },
+      "SCROLL_PILE": {
+        "details": [
+          {
+            "name": "folders",
+            "rect": [
+              0,
+              0,
+              36,
+              14
+            ],
+            "kind": "box",
+            "v": 0,
+            "d": 10
+          }
+        ]
+      },
+      "LOOSE_A": {
+        "details": [
+          {
+            "name": "sheet",
+            "rect": [
+              0,
+              0,
+              10,
+              8
+            ],
+            "kind": "top",
+            "v": 0
+          }
+        ]
+      },
+      "LOOSE_B": {
+        "details": [
+          {
+            "name": "sheet",
+            "rect": [
+              0,
+              0,
+              8,
+              10
+            ],
+            "kind": "top",
+            "v": 0
+          }
+        ]
+      }
+    },
+    "note": "devloft: written by adm-themes generators/devloft/room.mjs over Head Office's."
+  }
+}

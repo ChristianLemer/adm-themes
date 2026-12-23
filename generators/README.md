@@ -12,3 +12,7 @@ generator.
 `pelion/` draws Pelion, one script per art family (`<family>.mjs`; `faces.mjs` the 2.5D volumes, the `*39.mjs` the
 2.5D figures, which borrow the flat ones' frames), plus the modules of Administratum's shared generators
 (`*_art.mjs`, run as `tools/<name>_art/pelion.mjs`). How to run them, and the checks: [AGENTS.md](../AGENTS.md).
+
+`workplace/` draws Workplace's Head Office and `devloft/` its Dev Loft (`people.mjs`, `furniture.mjs` or `room.mjs`,
+`vista_art.mjs`), both with `workplace/kit.mjs`. Head Office's scripts read a few sheets of `breakingbad/`, Dev Loft's
+those of `workplace/`: draw Head Office first.

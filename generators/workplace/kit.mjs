@@ -6,9 +6,9 @@ import zlib from 'node:zlib';
 export { flat, mirror } from '../breakingbad/flat_kit.mjs';
 export const { writeSheet, keyPalette } = await import(process.cwd() + '/tools/sheet_writer.mjs');
 
-const LAB = new URL('../../breakingbad/', import.meta.url);
-export function sheet(family) { // -> { frames: { name: rows }, meta }
-  const j = JSON.parse(fs.readFileSync(new URL(`${family}.json`, LAB), 'utf8')), b = fs.readFileSync(new URL(`${family}.png`, LAB));
+const at_ = (world, file) => new URL(`../../${world}/${file}`, import.meta.url);
+export function sheet(family, world = 'breakingbad') { // -> { frames: { name: rows }, meta }
+  const LAB = at_(world, ''), j = JSON.parse(fs.readFileSync(new URL(`${family}.json`, LAB), 'utf8')), b = fs.readFileSync(new URL(`${family}.png`, LAB));
   let W, H, bits, type, pal, clear; const idat = [];
   for (let p = 8; p < b.length;) {
     const n = b.readUInt32BE(p), t = b.toString('latin1', p + 4, p + 8), d = b.subarray(p + 8, p + 8 + n); p += 12 + n;
@@ -30,11 +30,12 @@ export function sheet(family) { // -> { frames: { name: rows }, meta }
   const frames = Object.fromEntries(Object.entries(j.frames).map(([n, { frame: r }]) => [n, Array.from({ length: r.h }, (_, y) => Array.from({ length: r.w }, (_, x) => at(r.x + x, r.y + y)).join(''))]));
   return { frames, meta: j.meta };
 }
-// a sheet of the lab's with some frames drawn again and some slots changed, written as this world's
-export function redraw(family, drawn, { anchors, swap = {}, app } = {}) {
-  const { frames, meta } = sheet(family), sw = rows => rows.map(r => [...r].map(c => swap[c] ?? c).join(''));
+// a sheet of the lab's (or of the world `from`) with some frames drawn again and some slots changed, written as this world's
+// (or the style `to`'s, by its generators in `by`)
+export function redraw(family, drawn, { anchors, swap = {}, app, from, to = 'workplace', by = 'workplace' } = {}) {
+  const { frames, meta } = sheet(family, from), sw = rows => rows.map(r => [...r].map(c => swap[c] ?? c).join(''));
   const all = { ...Object.fromEntries(Object.entries(frames).map(([n, r]) => [n, sw(r)])), ...drawn };
   for (const [n, r] of Object.entries(drawn)) if (frames[n] && (r.length !== frames[n].length || r[0].length !== frames[n][0].length)) throw Error(`${family} ${n}: ${r[0].length}x${r.length}, want ${frames[n][0].length}x${frames[n].length}`);
-  const { W, H } = writeSheet(`workplace/${family}`, all, [Object.keys(all)], { app: `adm-themes generators/workplace/${app}`, anchors: { ...meta.anchors, ...anchors }, tiles: meta.tiles });
-  console.log(family, `${W}x${H}`);
+  const { W, H } = writeSheet(`${to}/${family}`, all, [Object.keys(all)], { app: `adm-themes generators/${by}/${app}`, anchors: { ...meta.anchors, ...anchors }, tiles: meta.tiles });
+  console.log(to, family, `${W}x${H}`);
 }
