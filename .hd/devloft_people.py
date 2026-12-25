@@ -43,9 +43,6 @@ def mop(col, big=.45, h=.22):  # thick curly hair
         o = ell(X, (0, .5, HZ+1.2), (3.45, 3.65, 3.9)); o = o-big*.5*(np.sin(X[0]*2.7+1)*np.sin(X[1]*2.5)*np.sin(X[2]*2.6+.6))-.12
         o = smax(o, HZ+2.1-4.4*ramp(X[1], -2.0, 1.2)-X[2], .3); return smax(o, -ell(X, (0, .3, HZ+.3), (2.8, 3.05, 3.2)), .1)
     with ext(part=HEAD): sdf('leather', f, (-5, -5, HZ-4), (5, 5.4, HZ+6), h, col, ratio=.11)
-def beard(col, lo=HZ-4.7, grow=.16, wide=1.):
-    def reg(X): z = X[2]-HZ; A = np.abs(X[0]); return mx([z+1.35+.5*g(A, 0, 1.2)-.9*ramp(A, 1.9, 2.8), lo-X[2]+0*A, X[1]-.9, .5*(1-(A/1.15)**2-((z+2.3)/.55)**2)])
-    with ext(part=HEAD): band(reg, grow, .45, (-4, -5, HZ-6), (4, 2, HZ+1), col, 'leather', .17, ratio=.12, on=skin_field(wide))
 def beanie(col, wide=1.):
     with ext(part=HEAD):
         sdf('cloth', lambda X: smax(smax(ell(X, (0, .6, HZ+1.7), (3.55*wide, 3.8, 3.9)), HZ+1.55-X[2]-.12*X[1], .2), -ell(X, (0, .3, HZ+.5), (2.9*wide, 3.1, 3.2)), .1), (-5, -5, HZ), (5, 6, HZ+7), .24, col, ratio=.1)
@@ -62,7 +59,7 @@ def laptop(w=7, d=4.6, open_=.35, col='#c9ced4'):  # at its hinge, the keys towa
 
 SKA = '#c18b62'
 def person():
-    tee(); hips(JEAN); face(col=SKA, brow='#2b1f19'); mop('#2b1f1a'); beard('#3a2820'); lanyard()
+    tee(); hips(JEAN); face(col=SKA, brow='#2b1f19', beard='#33231b'); mop('#2b1f1a'); lanyard()
     with ext(rank=2): hoodie()
     with ext(rank=3): headphones()
 def scribe():
@@ -100,7 +97,7 @@ def watch():
         for s in (-1, 1): shoe(s*2.95, .2, (0, 0, 0, .8), '#6b4a34')
         tee('#e9e4d8', 0); hips(JEAND); hem = blazer(KN, KD, lambda z: .9+np.clip(z-22, 0, 10)*.16, 16.6, 1.05)
         for z in (20.6, 22.4): y = front(hem, .9, z); disc(1.6, y+1.25, z, .34, .2, '#5a3d28', 'smooth', 8, 0)
-        face(1.03, '#8a8378', col=SW, eyes='#4a6a80'); beard('#b5afa4', HZ-5.2, .3, 1.03); crop('#8a8378', 1.6, 1.03); beanie('#4f7a55', 1.06)
+        face(1.03, '#8a8378', col=SW, eyes='#4a6a80', beard='#655d53'); crop('#8a8378', 1.6, 1.03); beanie('#4f7a55', 1.06)
         arm((5.1, .35, 29.3), (7.1, 1.0, 24.0), (7.0, -.9, 18.4), .8, 1, 1.3, (2.6, 2.1, 1.75), 0, KN, False, skin=SW, cuff=KD)
         arm((-5.1, .35, 29.3), (-7.0, .4, 23.8), (-6.6, -5.0, 22.2), .8, -1, 1.3, (2.6, 2.1, 1.75), 0, KN, False, skin=SW, cuff=KD)
         with ext(part=(0, 0, .8, 0)): lathe('smooth', [(1.3, 0), (1.35, .3), (1.35, 6), (1.05, 6.6)], 14, (7.0, 2.2, 12.6), '#3f6b4a', jit=0); lathe('smooth', [(1.15, 6.5), (1.15, 8.2), (.9, 8.5), (.05, 8.5)], 14, (7.0, 2.2, 12.6), '#c9ced4', jit=0)  # the thermos

@@ -1,7 +1,8 @@
 # Head Office's people, stylised figures of our own. The session (scribe): shirt and tie, the tie and the chair in the
 # department's colour; a badge from the standard rank, a waistcoat for the high one. The assistant (adept) with a folder, the
-# receptionist on the night round (watch), the manager in the floor's only suit (MAGOS). The body's fields: breakingbad_body.py.
-from breakingbad_people import *
+# receptionist on the night round (watch), the manager in the floor's only suit (MAGOS). The body's fields: breakingbad_body.py,
+# the head: workplace_head.py.
+from workplace_head import *
 from workplace_kit import *
 
 SHOE, TROU = '#241f1e', '#39414f'
